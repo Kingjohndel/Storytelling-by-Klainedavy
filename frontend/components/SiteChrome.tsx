@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { business } from '../lib/content';
 export function Wordmark({ placement = 'header' }: { placement?: 'header' | 'footer' }) {
-  return <span className="brand-logo" data-placement={placement} aria-hidden="true"><svg className="brand-camera" viewBox="0 0 100 70" width="58" height="41" fill="none" focusable="false"><path d="M17 61H12a9 9 0 0 1-9-9V26a9 9 0 0 1 9-9h20c4 0 6-2 8-5l5-7h22l7 10c1 2 3 2 6 2h8a9 9 0 0 1 9 9v26a9 9 0 0 1-9 9h-6M13 12V9h12v3" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/><circle cx="52" cy="40" r="24" stroke="currentColor" strokeWidth="2"/><text x="52" y="58" textAnchor="middle" fill="currentColor" stroke="none" className="brand-monogram">S</text></svg><span className="brand-title">Storytelling</span><small className="brand-tagline">BY KLAINEDAVY</small></span>;
+  return <span className="brand-logo supplied-wordmark" data-placement={placement} aria-hidden="true"><svg viewBox="400 765 910 185" width="910" height="185" focusable="false"><image href="/images/storytelling-logo.png" width="1688" height="1688" /></svg></span>;
 }
 export function Header() {
   const pathname = usePathname();
