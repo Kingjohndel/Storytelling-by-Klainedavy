@@ -618,7 +618,3 @@ main .invitation .invitation-copy{
  .site-header .supplied-wordmark{width:100%}
  body:has(main .invitation)>.footer .supplied-wordmark{width:180px}
 }
-
-/* Navigation remains clear with text labels in place of icons. */
-.lens-arrows button,.lightbox .lightbox-stage button{width:auto;min-width:64px;padding-inline:14px;font:inherit;font-size:12px}
-

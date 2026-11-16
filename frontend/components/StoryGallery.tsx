@@ -128,7 +128,7 @@ export default function StoryGallery({ story }: { story: Story }) {
                 }}
               >
                 <Photo photo={photo} />
-
+                <span className="gallery-zoom" aria-hidden="true">+</span>
               </button>
               {photo.caption && <figcaption>{photo.caption}</figcaption>}
             </figure>
@@ -160,7 +160,7 @@ export default function StoryGallery({ story }: { story: Story }) {
             <span aria-live="polite" aria-atomic="true">
               {activeIndex !== null ? `Photograph ${activeIndex + 1} of ${count}` : ""}
             </span>
-            <button ref={closeRef} type="button" className="lightbox-close" onClick={close} aria-label="Close photograph viewer">Close</button>
+            <button ref={closeRef} type="button" className="lightbox-close" onClick={close} aria-label="Close photograph viewer">Close ×</button>
           </div>
           <div
             className="lightbox-stage"
@@ -170,9 +170,9 @@ export default function StoryGallery({ story }: { story: Story }) {
             onLostPointerCapture={() => { pointerStart.current = null; }}
             style={{ touchAction: "pan-y pinch-zoom" }}
           >
-            <button type="button" onClick={() => navigate(-1)} aria-label="Previous photograph" disabled={count < 2}>Previous</button>
+            <button type="button" onClick={() => navigate(-1)} aria-label="Previous photograph" disabled={count < 2}>←</button>
             {photograph && <img src={imagePath(photograph.file)} alt={photograph.alt} draggable={false} style={{ objectPosition: photograph.position }} />}
-            <button type="button" onClick={() => navigate(1)} aria-label="Next photograph" disabled={count < 2}>Next</button>
+            <button type="button" onClick={() => navigate(1)} aria-label="Next photograph" disabled={count < 2}>→</button>
           </div>
           <p className="lightbox-caption" id={captionId}>{photograph?.caption || photograph?.alt || ""}</p>
         </div>

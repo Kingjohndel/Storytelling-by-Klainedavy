@@ -56,12 +56,12 @@ export default function BehindLens() {
             </figure>
             <div className="lens-note">
               <span className="eyebrow">{item.label}</span><h3>{item.title}</h3><p>{item.text}</p>
-              <a className="text-link" href="/about">Go behind the lens </a>
+              <a className="text-link" href="/about">Go behind the lens <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         ))}
       </div>
-      <div className="lens-controls"><span className="lens-count" aria-live={hovered ? "polite" : "off"} aria-atomic="true">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> {String(slides.length).padStart(2, '0')}<span className="sr-only"> — {slide.title}</span></span><div className="lens-arrows"><button type="button" aria-label="Previous Behind the Lens slide" onClick={() => move(-1)}>Previous</button><button type="button" aria-label="Next Behind the Lens slide" onClick={() => move(1)}>Next</button></div></div>
+      <div className="lens-controls"><span className="lens-count" aria-live={hovered ? "polite" : "off"} aria-atomic="true">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> {String(slides.length).padStart(2, '0')}<span className="sr-only"> — {slide.title}</span></span><div className="lens-arrows"><button type="button" aria-label="Previous Behind the Lens slide" onClick={() => move(-1)}>←</button><button type="button" aria-label="Next Behind the Lens slide" onClick={() => move(1)}>→</button></div></div>
     </div>
   </section>;
 }

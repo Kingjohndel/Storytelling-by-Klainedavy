@@ -24,3 +24,5 @@ export default function InvitationButton() {
 
   }}><span className="invitation-label">Let’s Create Your Story</span>{flying && <span className="creating-label" role="status">Creating Your Story</span>}<span className="flight-plane" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><g transform="translate(14 14)"><PlaneProfile /></g></svg></span>{flying && <svg className="flight-scene" viewBox="0 0 260 64" preserveAspectRatio="none" aria-hidden="true"><g><animateMotion dur="1.45s" path="M220 32 C196 6 90 1 30 18 C11 25 10 32 30 32 C80 32 163 32 220 32 C246 32 265 29 286 23" rotate="auto" calcMode="paced" fill="freeze" /><path d="M-18 1h-13M-20 4h-7" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" opacity=".22"/><PlaneProfile /></g></svg>}</Link>;
 }
+
+
