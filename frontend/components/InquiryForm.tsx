@@ -245,7 +245,6 @@ export default function InquiryForm() {
       <p className="form-privacy">This form sends your details through FormSubmit to Storytelling By KlaineDavy to respond to your inquiry. Please avoid sharing sensitive information. This website does not store a copy of your message. <a href="/privacy">Read the privacy notice.</a></p>
       <button className="button" type="submit" disabled={status.kind === "submitting" || availability === null}>
         {status.kind === "submitting" ? "Sending your inquiry…" : availability === null ? "Checking availability…" : "Send Inquiry"}
-        <span aria-hidden="true">↗</span>
       </button>
       <p ref={summaryRef} className={`form-status ${status.kind}`} role={status.kind === "error" ? "alert" : "status"} aria-live={status.kind === "error" ? "assertive" : "polite"} aria-atomic="true" tabIndex={-1}>{status.message}</p>
       {(availability === false || status.kind === "error") && (

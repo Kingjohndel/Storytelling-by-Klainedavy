@@ -17,7 +17,7 @@ export default function Stories() {
         <span className="eyebrow">The photographic journal</span>
         <h1 id="stories-title">A moment.<br /><em>A feeling. A story.</em></h1>
         <p>The fleeting details and familiar faces that make a day worth remembering.</p>
-        <a className="text-link" href="#story-collection">Explore the collection <span aria-hidden="true">↓</span></a>
+        <a className="cta-roomy text-link" href="#story-collection">Explore the collection</a>
       </div>
     </section>
     <StoryCollection />

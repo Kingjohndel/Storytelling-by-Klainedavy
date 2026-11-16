@@ -618,3 +618,18 @@ main .invitation .invitation-copy{
  .site-header .supplied-wordmark{width:100%}
  body:has(main .invitation)>.footer .supplied-wordmark{width:180px}
 }
+
+/* More comfortable text-only actions, scoped to the selected links. */
+.hero .hero-secondary.cta-roomy,
+.intro-deck-panel .text-link.cta-roomy,
+.journal-feature .button.cta-roomy,
+.lens-note .text-link.cta-roomy,
+.stories-film .text-link.cta-roomy,
+.story-ending .text-link.cta-roomy{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:60px;min-width:220px;max-width:100%;padding:18px 30px;
+ font-size:14px;line-height:1.4;text-align:center;gap:0;box-sizing:border-box;
+}
+@media(max-width:760px){
+ main .cta-roomy{min-width:min(220px,100%);white-space:normal}
+}
