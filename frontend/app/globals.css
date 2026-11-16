@@ -604,7 +604,7 @@ main .invitation .invitation-copy{
 
 /* The logo asset has real transparency; no masks or blending are needed. */
 .supplied-wordmark{display:block;line-height:0;background:transparent}
-.supplied-wordmark svg{display:block;width:100%;height:auto;overflow:hidden}
+.supplied-wordmark img{display:block;width:100%;height:auto}
 .site-header .supplied-wordmark{width:320px}
 .site-header.over-media .supplied-wordmark{filter:brightness(0) invert(1)}
 .site-header{grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);column-gap:28px}

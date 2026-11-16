@@ -5,9 +5,7 @@ import { usePathname } from 'next/navigation';
 import { business } from '../lib/content';
 export function Wordmark({ placement = 'header' }: { placement?: 'header' | 'footer' }) {
   return <span className="brand-logo supplied-wordmark" data-placement={placement} aria-hidden="true">
-    <svg viewBox="40 170 2092 400" width="2092" height="400" focusable="false">
-      <image href="/images/storytelling-logo-transparent.png" width="2172" height="724" />
-    </svg>
+    <img src="/images/storytelling-logo-vector.svg" width="2015" height="400" alt="" decoding="async" />
   </span>;
 }
 export function Header() {
