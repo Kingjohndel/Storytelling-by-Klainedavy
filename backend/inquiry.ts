@@ -1,7 +1,7 @@
 import {
   passesSpamChecks,
   validateInquiry,
-} from "@/lib/inquiry";
+} from "../frontend/lib/inquiry";
 
 const MAX_BODY_BYTES = 16_384;
 const RATE_WINDOW_MS = 15 * 60 * 1000;

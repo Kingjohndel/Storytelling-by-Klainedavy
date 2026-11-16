@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import ts from 'typescript';
-import * as inquiry from '../lib/inquiry.ts';
+import * as inquiry from '../frontend/lib/inquiry.ts';
 
-const source = await readFile(new URL('../components/InquiryForm.tsx', import.meta.url), 'utf8');
+const source = await readFile(new URL('../frontend/components/InquiryForm.tsx', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.React } }).outputText;
 
 for (const outcome of ['success', 'rejection', 'activation']) test(`direct delivery handles ${outcome} without duplicate requests`, async () => {

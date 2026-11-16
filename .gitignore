@@ -59,3 +59,11 @@ next-env.d.ts
 
 # Local hosting identity
 /.openai/
+
+# Frontend framework outputs
+/frontend/.next/
+/frontend/.vinext/
+/frontend/.wrangler/
+/frontend/dist/
+/frontend/out/
+/frontend/next-env.d.ts

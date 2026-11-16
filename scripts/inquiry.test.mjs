@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { validateInquiry, passesSpamChecks } from '../lib/inquiry.ts';
+import { validateInquiry, passesSpamChecks } from '../frontend/lib/inquiry.ts';
 
 const valid = () => ({
   name: 'Alex Rivera',
@@ -69,8 +69,8 @@ test('spam checks reject honeypots, rapid fills, future and stale timestamps', (
 // Test the actual route without a Cloudflare runtime or any real email provider.
 // Only the runtime env import and source alias are replaced in memory.
 const project = resolve(import.meta.dirname, '..');
-let routeSource = await readFile(resolve(project, 'app/api/inquiry/route.ts'), 'utf8');
-routeSource = routeSource.replace('"@/lib/inquiry"', JSON.stringify(pathToFileURL(resolve(project, 'lib/inquiry.ts')).href));
+let routeSource = await readFile(resolve(project, 'backend/inquiry.ts'), 'utf8');
+routeSource = routeSource.replace('"../frontend/lib/inquiry"', JSON.stringify(pathToFileURL(resolve(project, 'frontend/lib/inquiry.ts')).href));
 const compiled = stripTypeScriptTypes(routeSource);
 const route = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`);
 

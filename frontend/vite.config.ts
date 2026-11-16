@@ -1,9 +1,13 @@
 import vinext from "vinext";
 import { defineConfig } from "vite";
-import hostingConfig from "./.openai/hosting.json";
-import { readExecutionProfile } from "./scripts/execution-profile.mjs";
-import { sites } from "./build/sites-vite-plugin";
-import { connectorPreview } from "./build/connector-preview-plugin.mjs";
+import { existsSync, readFileSync } from "node:fs";
+const hostingPath = new URL("../.openai/hosting.json", import.meta.url);
+const hostingConfig = existsSync(hostingPath)
+  ? JSON.parse(readFileSync(hostingPath, "utf8"))
+  : { d1: null, r2: null };
+import { readExecutionProfile } from "../scripts/execution-profile.mjs";
+import { sites } from "../build/sites-vite-plugin";
+import { connectorPreview } from "../build/connector-preview-plugin.mjs";
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   "00000000-0000-4000-8000-000000000000";
@@ -15,7 +19,7 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
 const localBindingConfig = {
-  main: "./build/sites-worker.ts",
+  main: "../build/sites-worker.ts",
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
     ? [
@@ -87,7 +91,7 @@ export default defineConfig(async ({ command }) => {
                 {
                   config: {
                     name: "sites-connector-preview",
-                    main: "./build/connector-preview-worker.mjs",
+                    main: "../build/connector-preview-worker.mjs",
                     compatibility_date: "2026-05-15",
                   },
                 },
