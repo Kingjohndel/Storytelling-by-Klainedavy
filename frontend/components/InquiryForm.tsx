@@ -200,7 +200,7 @@ export default function InquiryForm() {
           <p>{availabilityCheckFailed
             ? "We couldn’t check online inquiry availability. No message has been sent. Please refresh this page to try again, or get in touch through the official Facebook page."
             : UNAVAILABLE_MESSAGE}</p>
-          <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Get in touch on Facebook ↗</a>
+          <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Get in touch on Facebook</a>
         </div>
       )}
       <div className="form-pair">
@@ -245,7 +245,7 @@ export default function InquiryForm() {
       <p className="form-privacy">This form sends your details through FormSubmit to Storytelling By KlaineDavy to respond to your inquiry. Please avoid sharing sensitive information. This website does not store a copy of your message. <a href="/privacy">Read the privacy notice.</a></p>
       <button className="button" type="submit" disabled={status.kind === "submitting" || availability === null}>
         {status.kind === "submitting" ? "Sending your inquiry…" : availability === null ? "Checking availability…" : "Send Inquiry"}
-        <span aria-hidden="true">↗</span>
+        
       </button>
       <p ref={summaryRef} className={`form-status ${status.kind}`} role={status.kind === "error" ? "alert" : "status"} aria-live={status.kind === "error" ? "assertive" : "polite"} aria-atomic="true" tabIndex={-1}>{status.message}</p>
       {(availability === false || status.kind === "error") && (
@@ -253,7 +253,7 @@ export default function InquiryForm() {
           <p>You can still prepare your inquiry here. Copy your details, then paste them into a private message on the official Facebook page.</p>
           <button className="button copy-inquiry" type="button" onClick={handleCopyInquiry} disabled={copyStatus.kind === "copying"}>
             {copyStatus.kind === "copying" ? "Preparing your inquiry…" : "Copy inquiry details"}
-            <span aria-hidden="true">↗</span>
+            
           </button>
           <p
             ref={copySummaryRef}
@@ -278,7 +278,7 @@ export default function InquiryForm() {
               />
             </div>
           )}
-          <a className="text-link" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Open Facebook to send your inquiry <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Open Facebook to send your inquiry </a>
         </section>
       )}
       <noscript><p>This inquiry form needs JavaScript. Please get in touch through <a href={FACEBOOK_URL}>the official Facebook page</a>.</p></noscript>

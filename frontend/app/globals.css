@@ -618,3 +618,6 @@ main .invitation .invitation-copy{
  .site-header .supplied-wordmark{width:100%}
  body:has(main .invitation)>.footer .supplied-wordmark{width:180px}
 }
+
+/* Text-only call-to-action buttons keep balanced spacing. */
+.story-invitation-button{padding-inline:30px}

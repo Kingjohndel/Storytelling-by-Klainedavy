@@ -56,7 +56,7 @@ export default function BehindLens() {
             </figure>
             <div className="lens-note">
               <span className="eyebrow">{item.label}</span><h3>{item.title}</h3><p>{item.text}</p>
-              <a className="text-link" href="/about">Go behind the lens <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href="/about">Go behind the lens </a>
             </div>
           </div>
         ))}
