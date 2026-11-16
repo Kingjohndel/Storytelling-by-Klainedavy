@@ -602,10 +602,11 @@ main .invitation .invitation-copy{
  .lens-backdrop img{filter:none;animation:none}
 }
 
-/* The supplied artwork uses clean ink in the current surface color. */
-.supplied-wordmark{display:block;line-height:0}
+/* The logo asset has real transparency; no masks or blending are needed. */
+.supplied-wordmark{display:block;line-height:0;background:transparent}
 .supplied-wordmark svg{display:block;width:100%;height:auto;overflow:hidden}
 .site-header .supplied-wordmark{width:320px}
+.site-header.over-media .supplied-wordmark{filter:brightness(0) invert(1)}
 .site-header{grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);column-gap:28px}
 .footer .supplied-wordmark{width:260px}
 @media(max-width:1024px){
