@@ -9,9 +9,10 @@ export default function CursorTrail() {
   const [host, setHost] = useState<HTMLElement | null>(null);
   useEffect(() => {
     let container: HTMLElement = document.body;
-    setHost(container);
     const enabled = window.matchMedia('(hover: hover) and (pointer: fine)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!enabled.matches || reducedMotion.matches) return;
+    setHost(container);
     let pop: Animation | undefined;
     let frame = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -32,14 +33,17 @@ export default function CursorTrail() {
       if (container !== nextHost) { hide(); container = nextHost; setHost(nextHost); }
       x = event.clientX; y = event.clientY;
       lastPoint.current = { x, y, hover: Boolean(target.closest('a,button,summary,[role=button]')) };
-      cursor.current?.toggleAttribute('data-hover', Boolean(target.closest('a,button,summary,[role=button]')));
+
       clearTimeout(timer);
       if (!frame) frame = requestAnimationFrame(() => {
         const node = cursor.current;
         if (node) {
           node.style.transform = `translate3d(${x - 2}px,${y - 2}px,0)`;
-          node.setAttribute('data-active', ''); node.setAttribute('data-moving', '');
-          document.documentElement.setAttribute('data-plane-cursor', '');
+          const hover = Boolean(lastPoint.current?.hover);
+          if (node.hasAttribute('data-hover') !== hover) node.toggleAttribute('data-hover', hover);
+          if (!node.hasAttribute('data-active')) node.setAttribute('data-active', '');
+          if (!node.hasAttribute('data-moving')) node.setAttribute('data-moving', '');
+          if (!document.documentElement.hasAttribute('data-plane-cursor')) document.documentElement.setAttribute('data-plane-cursor', '');
         }
         frame = 0;
       });

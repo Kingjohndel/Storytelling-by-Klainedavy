@@ -13,7 +13,7 @@
     "lint": "eslint frontend backend build --ignore-pattern dist --ignore-pattern .next --config frontend/eslint.config.mjs",
     "db:generate": "drizzle-kit generate --config backend/drizzle.config.ts",
     "typecheck": "tsc --noEmit -p frontend/tsconfig.json",
-    "test": "node --experimental-strip-types --test scripts/inquiry*.test.mjs",
+    "test": "node --experimental-strip-types --test scripts/*.test.mjs",
     "build:vercel": "next build frontend --webpack"
   },
   "dependencies": {

@@ -7,8 +7,13 @@ export default function BackgroundFilm({ clip, className, src, poster }: { clip?
     const video = ref.current!;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     function sync() {
-      if (visible && !document.hidden && !motion.matches) video.play().catch(() => {});
+      if (visible && !document.hidden && !motion.matches && !connection?.saveData) {
+        const source = src || `/media/${clip}.mp4`;
+        if (video.getAttribute('src') !== source) video.src = source;
+        video.play().catch(() => {});
+      }
       else video.pause();
     }
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .1 });
@@ -16,8 +21,6 @@ export default function BackgroundFilm({ clip, className, src, poster }: { clip?
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => { observer.disconnect(); motion.removeEventListener('change', sync); document.removeEventListener('visibilitychange', sync); video.pause(); };
-  }, []);
-  return <video ref={ref} className={className} muted loop playsInline preload="metadata" poster={poster || `/media/${clip}.jpg`} aria-hidden="true">
-    <source src={src || `/media/${clip}.mp4`} type="video/mp4" />
-  </video>;
+  }, [clip, src]);
+  return <video ref={ref} className={className} muted loop playsInline preload="none" poster={poster || `/media/${clip}.jpg`} aria-hidden="true" />;
 }

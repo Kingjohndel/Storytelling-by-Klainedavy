@@ -371,7 +371,7 @@ main .lens-note .text-link{--liquid-color:var(--ivory);--liquid-ink:var(--ink);m
 .intro-deck-panel .intro-note,.intro-deck-panel .intro-note p{color:inherit}
 .intro-deck-panel .text-link{background:var(--ivory);color:var(--ink);border-radius:5px;margin-top:22px}
 .intro-deck-photos{display:grid;justify-items:center;min-width:0;padding:18px 11% 0 3%}
-.intro-deck-card{grid-area:1/1;width:min(89%,470px);aspect-ratio:4/5;overflow:hidden;border-radius:14px;box-shadow:0 14px 26px #24292340;z-index:calc(4 - var(--depth));transform:translateX(calc(var(--depth)*6%)) rotate(calc(-7deg + var(--depth)*6deg));transition:transform .8s cubic-bezier(.22,.8,.24,1)}
+.intro-deck-card{box-shadow:0 14px 26px #24292340;grid-area:1/1;width:min(89%,470px);aspect-ratio:4/5;overflow:hidden;border-radius:14px;z-index:calc(4 - var(--depth));transform:translateX(calc(var(--depth)*6%)) rotate(calc(-7deg + var(--depth)*6deg));transition:transform .8s cubic-bezier(.22,.8,.24,1)}
 .intro-deck-card img{width:100%;height:100%;object-fit:cover}
 
 .intro-deck-photos figcaption{margin-top:26px;text-align:center;font:italic 18px var(--serif)}
@@ -419,8 +419,8 @@ main .lens-note .text-link{--liquid-color:var(--ivory);--liquid-ink:var(--ink);m
 @media(hover:hover) and (pointer:fine){
  .stories-page .story-masonry .story-card-heading{opacity:0;transform:translateY(5px);transition:opacity .35s ease,transform .35s ease}
  .stories-page .story-masonry .story-card:is(:hover,:focus-visible) .story-card-heading{opacity:1;transform:none}
- .stories-page .story-masonry .story-card img{transition:filter .35s ease,transform .65s ease}
- .stories-page .story-masonry .story-card:is(:hover,:focus-visible) img{filter:blur(2px)}
+ .stories-page .story-masonry .story-card img{transition:transform .65s ease}
+ .stories-page .story-masonry .story-card:is(:hover,:focus-visible) img{transform:scale(1.025)}
 }
 @media(hover:none),(pointer:coarse){
  .stories-page .story-masonry .story-card-heading{inset:auto 0 0;align-items:start;text-align:left;gap:4px;padding:14px 16px;background:#f4f0e8ed}
@@ -489,50 +489,19 @@ body,.site-header:not(.over-media),.mobile-menu,.footer,
  background-blend-mode:soft-light;
 }
 
-/* Scroll-linked motion follows the reader in either direction. */
+/* A gentle desktop reveal; mobile scrolling stays free of scrubbed effects. */
 @supports (animation-timeline: view()) {
- @media (prefers-reduced-motion: no-preference) {
-  .wedding-home :is(.intro-deck-panel,.intro-deck-photos,.wedding-note,.journal-feature-copy,.interlude-heading,.interlude-strip,.lens-heading,.invitation-copy) {
-   transition:none;
+ @media (min-width:1025px) and (prefers-reduced-motion:no-preference) {
+  .wedding-home :is(.intro-deck-panel,.intro-deck-photos,.wedding-note > p,.interlude-heading,.lens-heading) {
    animation:home-scroll-reveal linear both;
    animation-timeline:view();
-   animation-range:entry 0% exit 100%;
-  }
-
-  .wedding-home :is(.intro-deck-panel,.journal-feature-copy,.invitation-copy):focus-within {
-   animation:none;
-   opacity:1;
-   translate:none;
+   animation-range:entry 0% entry 80%;
   }
  }
 }
+@keyframes home-scroll-reveal{from{opacity:.7;translate:0 14px}to{opacity:1;translate:0 0}}
 
-@keyframes home-scroll-reveal {
- entry 0% { opacity:.55; translate:0 16px; }
- entry 100%, exit 0% { opacity:1; translate:0 0; }
- exit 100% { opacity:.55; translate:0 -12px; }
-}
-
-/* Scroll-linked motion reverses naturally when the reader scrolls back. */
-@media(prefers-reduced-motion:no-preference){
- @supports(animation-timeline:view()){
-  .wedding-home :is(.intro-deck-panel,.intro-deck-photos,.wedding-note > p,.journal-feature-copy,.interlude-heading,.interlude-strip figure,.lens-heading,.invitation-copy){
-   animation:home-scroll-reveal linear both;
-   animation-timeline:view();
-   animation-range:entry 0% exit 100%;
-  }
-  .wedding-home :is(.intro-deck-photos,.interlude-strip figure){--scroll-travel:22px}
-  .wedding-home .interlude-strip figure:nth-child(even){--scroll-travel:34px}
-  .wedding-home :focus-within:is(.intro-deck-panel,.journal-feature-copy,.invitation-copy){animation:none}
- }
-}
-
-@keyframes home-scroll-reveal{
- entry 0%{opacity:.55;translate:0 var(--scroll-travel,16px)}
- entry 72%,exit 20%{opacity:1;translate:0 0}
- exit 100%{opacity:.65;translate:0 calc(-.6 * var(--scroll-travel,16px))}
-}
-.intro-deck-card{display:block;padding:0;border:0;background:var(--ivory);color:inherit;cursor:pointer;translate:0 0;transition:transform .8s cubic-bezier(.22,.8,.24,1),translate .45s cubic-bezier(.22,.8,.24,1),box-shadow .45s ease}
+.intro-deck-card{display:block;padding:0;border:0;background:var(--ivory);color:inherit;cursor:pointer;translate:0 0;transition:transform .8s cubic-bezier(.22,.8,.24,1),translate .45s cubic-bezier(.22,.8,.24,1)}
 .intro-deck-card:focus-visible{outline:2px solid var(--clay);outline-offset:5px;translate:0 -12px}
 @media(hover:hover) and (pointer:fine){
  .intro-deck-card:hover{translate:0 -32px;box-shadow:0 36px 52px #24292370}
@@ -541,10 +510,10 @@ body,.site-header:not(.over-media),.mobile-menu,.footer,
  .intro-deck-card[data-leaving]{animation:deck-to-back 1.2s cubic-bezier(.4,0,.2,1) both}
 }
 @keyframes deck-to-back{
- 0%{z-index:5;transform:rotate(-7deg);box-shadow:0 14px 26px #24292340}
- 49%{z-index:5;transform:translate(-74%,-22%) rotate(-32deg) scale(.93);box-shadow:0 32px 48px #24292355}
- 50%{z-index:0;transform:translate(-74%,-22%) rotate(-32deg) scale(.93);box-shadow:0 16px 24px #24292330}
- 100%{z-index:calc(4 - var(--depth));transform:translateX(calc(var(--depth)*6%)) rotate(calc(-7deg + var(--depth)*6deg));box-shadow:0 14px 26px #24292340}
+ 0%{z-index:5;transform:rotate(-7deg)}
+ 49%{z-index:5;transform:translate(-74%,-22%) rotate(-32deg) scale(.93)}
+ 50%{z-index:0;transform:translate(-74%,-22%) rotate(-32deg) scale(.93)}
+ 100%{z-index:calc(4 - var(--depth));transform:translateX(calc(var(--depth)*6%)) rotate(calc(-7deg + var(--depth)*6deg))}
 }
 @media(prefers-reduced-motion:reduce){.intro-deck-card{animation:none;transition:none;translate:none}}
 
@@ -631,3 +600,8 @@ main .invitation .invitation-copy{
 .gallery-trigger img[src$=".svg"]{height:auto;object-fit:contain}
 
 
+
+@media(max-width:760px){
+ .site-header.over-media::before{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(36,41,35,.94)}
+ .lens-backdrop img{filter:none;animation:none}
+}
