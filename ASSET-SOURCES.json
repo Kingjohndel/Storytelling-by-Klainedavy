@@ -1,0 +1,376 @@
+{
+  "notice": "Authorized third-party wedding films and extracted stills for design preview. Exact film credits pending; these are not KlaineDavy client projects.",
+  "assets": [
+    {
+      "name": "hero",
+      "filename": "hero.webp",
+      "width": 1600,
+      "height": 680,
+      "source": "batanes-prewedding-of-patrick-and-kay-by-studio-king-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "couple",
+      "filename": "couple.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "kyle-and-joebys-wedding-video-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "portrait",
+      "filename": "portrait.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "calvin-and-steph-s-wedding-video-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "hands",
+      "filename": "hands.webp",
+      "width": 1600,
+      "height": 680,
+      "source": "batanes-prewedding-of-patrick-and-kay-by-studio-king-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "flowers",
+      "filename": "flowers.webp",
+      "width": 1600,
+      "height": 680,
+      "source": "batanes-prewedding-of-patrick-and-kay-by-studio-king-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "landscape",
+      "filename": "landscape.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "the-most-cinematic-wedding-trailer-you-ll-ever-see-2160-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "detail",
+      "filename": "detail.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "johnson-and-beriel-s-manila-wedding-video-directed-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "about",
+      "cdn": "photo-1641310451325-a9e610a97ff1",
+      "source": "https://unsplash.com/photos/qYH9j9HMfFk",
+      "photographer": "Clay Banks",
+      "alt": "A person's hands holding a film camera outdoors.",
+      "crop": "50% 50%",
+      "filename": "about.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "previewOnly": true,
+      "notice": "Stock image for website design preview; not photography by Storytelling By KlaineDavy.",
+      "width": 1200,
+      "height": 800,
+      "variants": [
+        {
+          "filename": "about-640.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 23978
+        },
+        {
+          "filename": "about.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 54050
+        }
+      ]
+    },
+    {
+      "name": "embrace",
+      "cdn": "photo-1741032871371-5efc3347e89f",
+      "source": "https://unsplash.com/photos/duzpCQape2U",
+      "photographer": "Micah & Sammie Chaffin",
+      "alt": "Two people in wedding clothes embracing on a green mountain slope.",
+      "crop": "50% 50%",
+      "filename": "embrace.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "previewOnly": true,
+      "notice": "Stock image for website design preview; not photography by Storytelling By KlaineDavy.",
+      "width": 1200,
+      "height": 800,
+      "variants": [
+        {
+          "filename": "embrace-640.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 45226
+        },
+        {
+          "filename": "embrace.webp",
+          "width": 1200,
+          "height": 800,
+          "bytes": 127310
+        }
+      ]
+    },
+    {
+      "name": "family",
+      "cdn": "photo-1749169491742-6e2b3381ec38",
+      "source": "https://unsplash.com/photos/yJMB6Wnwfs0",
+      "photographer": "Hector O'Connor",
+      "alt": "Three people standing together at the water's edge on a sandy beach at sunset.",
+      "crop": "50% 50%",
+      "filename": "family.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "previewOnly": true,
+      "notice": "Stock image for website design preview; not photography by Storytelling By KlaineDavy.",
+      "width": 1200,
+      "height": 1800,
+      "variants": [
+        {
+          "filename": "family-640.webp",
+          "width": 640,
+          "height": 960,
+          "bytes": 72236
+        },
+        {
+          "filename": "family.webp",
+          "width": 1200,
+          "height": 1800,
+          "bytes": 186566
+        }
+      ]
+    },
+    {
+      "name": "wildflowers",
+      "cdn": "photo-1761745806876-ab189da2c284",
+      "source": "https://unsplash.com/photos/OnlxVBroHNk",
+      "photographer": "CÃ©line Cao",
+      "alt": "A woman in a white dress holding wildflowers in a grassy field.",
+      "crop": "50% 50%",
+      "filename": "wildflowers.webp",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license",
+      "previewOnly": true,
+      "notice": "Stock image for website design preview; not photography by Storytelling By KlaineDavy.",
+      "width": 1200,
+      "height": 805,
+      "variants": [
+        {
+          "filename": "wildflowers-640.webp",
+          "width": 640,
+          "height": 429,
+          "bytes": 117466
+        },
+        {
+          "filename": "wildflowers.webp",
+          "width": 1200,
+          "height": 805,
+          "bytes": 371158
+        }
+      ]
+    },
+    {
+      "name": "film-cliffs",
+      "filename": "film-cliffs.webp",
+      "width": 1600,
+      "height": 680,
+      "source": "batanes-prewedding-of-patrick-and-kay-by-studio-king-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "film-ceremony",
+      "filename": "film-ceremony.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "calvin-and-steph-s-wedding-video-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "film-laughter",
+      "filename": "film-laughter.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "calvin-and-steph-s-wedding-video-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "film-veil",
+      "filename": "film-veil.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "johnson-and-beriel-s-manila-wedding-video-directed-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "film-architecture",
+      "filename": "film-architecture.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "johnson-and-beriel-s-manila-wedding-video-directed-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "film-toast",
+      "filename": "film-toast.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "kyle-and-joebys-wedding-video-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "film-celebration",
+      "filename": "film-celebration.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "kyle-and-joebys-wedding-video-by-mayadcarmela-1080-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "name": "film-prep",
+      "filename": "film-prep.webp",
+      "width": 1600,
+      "height": 900,
+      "source": "the-most-cinematic-wedding-trailer-you-ll-ever-see-2160-ytshorts.savetube.me.mp4",
+      "photographer": "Exact creator credit pending",
+      "license": "Owner confirmed authorization to edit and publish",
+      "previewOnly": true,
+      "notice": "Authorized third-party film still; not presented as KlaineDavy photography."
+    },
+    {
+      "width": 1639,
+      "filename": "gian-kath.svg",
+      "height": 2048,
+      "source": "Owner supplied JPG embedded in SVG",
+      "previewOnly": false,
+      "name": "gian-kath.svg",
+      "photographer": "Storytelling By KlaineDavy"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "abi-riza.svg",
+      "width": 2048,
+      "filename": "abi-riza.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "bon-sarah.svg",
+      "width": 2048,
+      "filename": "bon-sarah.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "bon-sarah1.svg",
+      "width": 2048,
+      "filename": "bon-sarah1.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "carlo-roselle.svg",
+      "width": 2048,
+      "filename": "carlo-roselle.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "dhenize-eejay.svg",
+      "width": 2048,
+      "filename": "dhenize-eejay.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1367,
+      "source": "Owner supplied SVG photograph",
+      "name": "ian-celine.svg",
+      "width": 2048,
+      "filename": "ian-celine.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "marvin-fara_joy.svg",
+      "width": 2048,
+      "filename": "marvin-fara_joy.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "mr_mrs_dimaun.svg",
+      "width": 2048,
+      "filename": "mr_mrs_dimaun.svg"
+    },
+    {
+      "previewOnly": false,
+      "photographer": "Storytelling By KlaineDavy",
+      "height": 1365,
+      "source": "Owner supplied SVG photograph",
+      "name": "ralph-jayneth.svg",
+      "width": 2048,
+      "filename": "ralph-jayneth.svg"
+    }
+  ]
+}

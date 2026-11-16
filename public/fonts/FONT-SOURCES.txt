@@ -1,0 +1,22 @@
+Self-hosted Google Fonts, downloaded 2026-10-16.
+
+Cormorant Garamond, Latin variable normal, weight 300-700:
+https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2
+Local file: cormorant-garamond-latin.woff2
+
+Cormorant Garamond, Latin variable italic, weight 300-700:
+https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSo.woff2
+Local file: cormorant-garamond-italic-latin.woff2
+
+DM Sans, Latin variable normal, weight 100-1000, optical size 9-40:
+https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHQ.woff2
+Local file: dm-sans-latin.woff2
+
+Official specimen pages:
+https://fonts.google.com/specimen/Cormorant+Garamond
+https://fonts.google.com/specimen/DM+Sans
+
+Both families are licensed under the SIL Open Font License v1.1.
+The complete unmodified license files are included in this directory.
+https://github.com/google/fonts/blob/main/ofl/cormorantgaramond/OFL.txt
+https://github.com/google/fonts/blob/main/ofl/dmsans/OFL.txt

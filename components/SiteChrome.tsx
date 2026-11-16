@@ -1,0 +1,151 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { business } from '../lib/content';
+export function Wordmark({ placement = 'header' }: { placement?: 'header' | 'footer' }) {
+  return <span className="brand-logo" data-placement={placement} aria-hidden="true"><svg className="brand-camera" viewBox="0 0 100 70" width="58" height="41" fill="none" focusable="false"><path d="M17 61H12a9 9 0 0 1-9-9V26a9 9 0 0 1 9-9h20c4 0 6-2 8-5l5-7h22l7 10c1 2 3 2 6 2h8a9 9 0 0 1 9 9v26a9 9 0 0 1-9 9h-6M13 12V9h12v3" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"/><circle cx="52" cy="40" r="24" stroke="currentColor" strokeWidth="2"/><text x="52" y="58" textAnchor="middle" fill="currentColor" stroke="none" className="brand-monogram">S</text></svg><span className="brand-title">Storytelling</span><small className="brand-tagline">BY KLAINEDAVY</small></span>;
+}
+export function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [overMedia, setOverMedia] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null); const menu = useRef<HTMLElement>(null);
+  const focusAfterClose = useRef<HTMLElement | null>(null);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    let frame = 0;
+    const surfaces = Array.from(document.querySelectorAll<HTMLElement>('.hero, .invitation, .story-cover, .next-story, [data-header-media], main video, main img[src$=".gif"]'));
+    function update() {
+      frame = 0;
+      const bounds = header.current?.getBoundingClientRect();
+      if (!bounds) return;
+      const middle = Math.max(0, bounds.top) + bounds.height / 2;
+      setOverMedia(surfaces.some(surface => {
+        const rect = surface.getBoundingClientRect();
+        return rect.width >= document.documentElement.clientWidth * .9 && rect.left <= document.documentElement.clientWidth * .05 && rect.top <= middle && rect.bottom > middle;
+      }));
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const observer = new ResizeObserver(schedule);
+    surfaces.forEach(surface => observer.observe(surface));
+    if (header.current) observer.observe(header.current);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [pathname]);
+  useEffect(() => {
+    const menuElement = menu.current;
+    const headerElement = header.current;
+    if (!open || !menuElement || !headerElement) return;
+    const desktop = window.matchMedia('(min-width: 1025px)');
+
+    const oldRootOverflow = document.documentElement.style.overflow;
+    // Lock the root only: a body scroll container breaks sticky header positioning.
+    document.documentElement.style.overflow = 'hidden';
+
+    // Keep only the close control and navigation available while the menu covers the page.
+    const background = Array.from(document.querySelectorAll<HTMLElement>('main, footer, .skip-link, .preview-bar, .site-header .brand, .desktop-nav'));
+    const previousInert = background.map(element => ({ element, inert: element.inert }));
+    background.forEach(element => { element.inert = true; });
+
+    function focusableItems() {
+      return [toggle.current, ...Array.from(menuElement!.querySelectorAll<HTMLAnchorElement>('a[href]'))]
+        .filter((element): element is HTMLButtonElement | HTMLAnchorElement => Boolean(element && element.isConnected && element.getClientRects().length));
+    }
+    function updateViewport() {
+      if (desktop.matches) {
+        const currentLink = menuElement!.contains(document.activeElement)
+          ? (document.activeElement as HTMLElement).closest('a')?.getAttribute('href')
+          : null;
+        focusAfterClose.current = Array.from(headerElement!.querySelectorAll<HTMLAnchorElement>('.desktop-nav a'))
+          .find(link => link.getAttribute('href') === currentLink) || headerElement!.querySelector<HTMLAnchorElement>('.brand');
+        setOpen(false);
+        return;
+      }
+      menuElement!.style.top = `${headerElement!.getBoundingClientRect().bottom}px`;
+    }
+    updateViewport();
+    if (!desktop.matches) menuElement.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+
+    function key(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        focusAfterClose.current = toggle.current;
+        setOpen(false);
+      }
+      if (e.key === 'Tab') {
+        const items = focusableItems();
+        const index = items.findIndex(item => item === document.activeElement);
+        if (e.shiftKey && index <= 0) { e.preventDefault(); items.at(-1)?.focus(); }
+        else if (!e.shiftKey && (index === -1 || index === items.length - 1)) { e.preventDefault(); items[0]?.focus(); }
+      }
+    }
+    function containFocus(e: FocusEvent) {
+      if (e.target !== toggle.current && !menuElement!.contains(e.target as Node)) {
+        menuElement!.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+      }
+    }
+    document.addEventListener('keydown', key);
+    document.addEventListener('focusin', containFocus);
+    window.addEventListener('resize', updateViewport);
+    desktop.addEventListener('change', updateViewport);
+    return () => {
+      document.removeEventListener('keydown', key);
+      document.removeEventListener('focusin', containFocus);
+      window.removeEventListener('resize', updateViewport);
+      desktop.removeEventListener('change', updateViewport);
+      previousInert.forEach(({ element, inert }) => { element.inert = inert; });
+
+      document.documentElement.style.overflow = oldRootOverflow;
+      menuElement.style.removeProperty('top');
+      const target = focusAfterClose.current;
+      requestAnimationFrame(() => {
+        if (target?.isConnected && target.getClientRects().length) target.focus({ preventScroll: true });
+      });
+    };
+  }, [open]);
+  return <><a className="skip-link" href="#main">Skip to content</a>
+    <header ref={header} className={`site-header ${overMedia && !open ? 'over-media' : ''} ${open ? 'menu-is-open' : ''}`}>
+      <nav aria-label="Stories and photographer" className="desktop-nav desktop-nav-left">
+        <a href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>Behind the Lens</a>
+        <a href="/stories" aria-current={pathname?.startsWith('/stories') ? 'page' : undefined}>Stories</a>
+      </nav>
+      <a className="brand" href="/" aria-label={`${business.name} — home`}><Wordmark /></a>
+      <nav aria-label="Experience and contact" className="desktop-nav desktop-nav-right">
+        <a href="/experience" aria-current={pathname === '/experience' ? 'page' : undefined}>The Experience</a>
+        <a href="/inquire" aria-current={pathname === '/inquire' ? 'page' : undefined}>Contact</a>
+      </nav>
+      <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => { focusAfterClose.current = toggle.current; setOpen(!open); }}>{open ? 'Close' : 'Menu'} <span aria-hidden="true">{open ? '×' : '☰'}</span></button>
+    </header>
+    <nav ref={menu} id="mobile-menu" className="mobile-menu" hidden={!open} aria-label="Mobile navigation" onClick={event => {
+      if ((event.target as HTMLElement).closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        focusAfterClose.current = null;
+        setOpen(false);
+      }
+    }}><span className="eyebrow">Turn the page</span><a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home <span aria-hidden="true">01</span></a><a href="/stories" aria-current={pathname?.startsWith('/stories') ? 'page' : undefined}>The Stories <span aria-hidden="true">02</span></a><a href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>Behind the Lens <span aria-hidden="true">03</span></a><a href="/experience" aria-current={pathname === '/experience' ? 'page' : undefined}>The Experience <span aria-hidden="true">04</span></a><a href="/inquire" aria-current={pathname === '/inquire' ? 'page' : undefined}>Tell Me Your Story <span aria-hidden="true">↗</span></a><p>A living journal, told in photographs.</p></nav>
+  </>;
+}
+export function Footer() { return <footer className="footer"><div className="footer-top"><a className="brand" href="/" aria-label={business.name}><Wordmark placement="footer" /></a><p>A living journal,<br /><em>told in photographs.</em></p><div className="footer-links"><a href="/stories">The Stories</a><a href="/about">Behind the Lens</a><a href="/experience">The Experience</a><a href="/inquire">Get in Touch ↗</a></div><a href={business.facebook} target="_blank" rel="noopener noreferrer" className="facebook-link">Find the photography<br />on Facebook ↗</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {business.name}</span><span>Made for the moments that matter.</span><a href="/privacy">Privacy & image credits</a></div></footer>; }
+export function RevealObserver() {
+  const pathname = usePathname();
+  useEffect(() => {
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }), { threshold: .08 });
+    const nodes = document.querySelectorAll('.reveal'); nodes.forEach(node => { node.classList.add('will-reveal'); observer.observe(node); });
+    return () => { observer.disconnect(); nodes.forEach(node => node.classList.remove('will-reveal')); };
+  }, [pathname]); return null;
+}
+
+
+
+
+
+
+
