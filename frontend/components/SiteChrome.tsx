@@ -142,7 +142,7 @@ export function Header() {
         <Link href="/experience" aria-current={pathname === '/experience' ? 'page' : undefined}>The Experience</Link>
         <Link href="/inquire" aria-current={pathname === '/inquire' ? 'page' : undefined}>Contact</Link>
       </nav>
-      <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => { focusAfterClose.current = toggle.current; setOpen(!open); }}>{open ? 'Close' : 'Menu'} <span aria-hidden="true">{open ? '×' : '☰'}</span></button>
+      <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => { focusAfterClose.current = toggle.current; setOpen(!open); }}>{open ? 'Close' : 'Menu'}</button>
     </header>
     <nav ref={menu} id="mobile-menu" className="mobile-menu" hidden={!open} aria-label="Mobile navigation" onClick={event => {
       if ((event.target as HTMLElement).closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {

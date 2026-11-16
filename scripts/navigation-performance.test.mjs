@@ -39,12 +39,20 @@ test('header changes contrast at media boundaries without scroll listeners or re
   assert.equal(disconnected, true);
 });
 
-test('contact button is a plain link with no icon or navigation delay', async () => {
-  const react = { createElement: (tag, props, ...children) => ({ tag, props, children }) };
-  const context = { React: react, exports: {}, require: () => ({ default() {} }) };
+test('contact button lets client navigation start immediately', async () => {
+  let prevented = false, flying = false;
+  const react = {
+    createElement: (tag, props) => ({ tag, props }), useEffect() {},
+    useState: () => [false, value => { flying = value; }],
+  };
+  const context = { React: react, exports: {},
+    require: name => name === 'react' ? react : { default() {} },
+    window: { matchMedia: () => ({ matches: false }) },
+  };
   vm.runInNewContext(await compile('InvitationButton.tsx'), context);
   const button = context.exports.default();
+  button.props.onClick({ button: 0, preventDefault() { prevented = true; } });
+  assert.equal(prevented, false);
+  assert.equal(flying, true);
   assert.equal(button.props.href, '/inquire');
-  assert.equal(button.props.onClick, undefined);
-  assert.deepEqual(button.children, ['Let’s Create Your Story']);
 });
