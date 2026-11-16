@@ -37,12 +37,8 @@ body[data-preview=false] .site-header{margin-top:0}.form-status:empty{display:no
 .inquiry-fallback>.text-link{gap:18px;max-width:100%}
 .site-header.over-media{background:#242923;color:var(--ivory);border-bottom-color:#f4f0e82e}
 .site-header.over-media .nav-inquiry{border-color:#f4f0e87d}
-@supports ((backdrop-filter:blur(14px)) or (-webkit-backdrop-filter:blur(14px))){
-  /* Keep backdrop sampling separate from the cursor's blended foreground. */
-  .site-header{isolation:isolate}
-  .site-header.over-media{background:transparent}
-  .site-header.over-media::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(36,41,35,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform:translateZ(0);backface-visibility:hidden}
-}
+/* A stable dark surface avoids resampling moving video beneath the header. */
+.site-header.over-media{background:rgba(36,41,35,.97)}
 @media(prefers-reduced-motion:reduce){.site-header{transition:none}}
 @media(max-width:760px){.inquiry-fallback textarea{font-size:16px}}
 
@@ -297,20 +293,20 @@ main .lens-note .text-link{--liquid-color:var(--ivory);--liquid-ink:var(--ink);m
  html[data-plane-cursor] body,html[data-plane-cursor] body *{cursor:none}
  body button:disabled,body [aria-disabled=true]{cursor:not-allowed}
 }
-.paper-plane-pointer{position:fixed;left:0;top:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;mix-blend-mode:difference;opacity:0}
+.paper-plane-pointer{position:fixed;left:0;top:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;mix-blend-mode:normal;opacity:0}
 .paper-plane-pointer[data-active]{opacity:1}
 .paper-plane-pointer svg{display:block;overflow:visible;transform:scale(1);transform-origin:2px 2px;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 .paper-plane-pointer[data-pressed] svg{transform:scale(.88);transition-duration:.1s}
 .pointer-body{fill:#f4f0e8;fill-opacity:.94;transition:fill .35s ease,fill-opacity .35s ease}
-.pointer-craft{filter:drop-shadow(0 0 .6px #ffffff80);transition:filter .35s ease}
+.pointer-craft{filter:drop-shadow(0 1px 1px #242923);transition:filter .35s ease}
 .paper-plane-pointer[data-hover] .pointer-body{fill:#fff;fill-opacity:1}
-.paper-plane-pointer[data-hover] .pointer-craft{filter:drop-shadow(0 0 1px #ffffffa6)}
+.paper-plane-pointer[data-hover] .pointer-craft{filter:drop-shadow(0 1px 1px #242923)}
 .pointer-wake{opacity:0;stroke-dasharray:4 5;animation:pointer-wake .8s linear infinite;animation-play-state:paused;transition:opacity .25s}
 .paper-plane-pointer[data-moving] .pointer-wake{opacity:.65;animation-play-state:running}
 @keyframes pointer-wake{to{stroke-dashoffset:-9}}
 @media(hover:none),(pointer:coarse){.paper-plane-pointer{display:none}}
 @media(prefers-reduced-motion:reduce){.paper-plane-pointer svg,.pointer-body,.pointer-craft{transition:none}.pointer-wake{display:none}}
-.cursor-bubble-pop{position:fixed;z-index:2147483646;width:40px;height:40px;border:2px solid #fffffff2;background:radial-gradient(circle,#ffffff00 45%,#ffffff20 100%);box-shadow:0 0 5px #ffffff30;border-radius:50%;mix-blend-mode:difference;pointer-events:none;opacity:0}
+.cursor-bubble-pop{position:fixed;z-index:2147483646;width:40px;height:40px;border:2px solid #fffffff2;background:radial-gradient(circle,#ffffff00 45%,#ffffff20 100%);box-shadow:0 0 5px #ffffff30;border-radius:50%;mix-blend-mode:normal;pointer-events:none;opacity:0}
 .cursor-bubble-pop::after{content:"";position:absolute;inset:6px;border:1px solid #ffffff80;border-radius:50%;pointer-events:none}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-bubble-pop{display:none}}
 

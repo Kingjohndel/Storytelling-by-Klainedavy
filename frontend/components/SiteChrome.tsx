@@ -16,28 +16,43 @@ export function Header() {
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
     let frame = 0;
-    const surfaces = Array.from(document.querySelectorAll<HTMLElement>('.hero, .invitation, .story-cover, .next-story, [data-header-media], main video, main img[src$=".gif"]'));
-    function update() {
+    let observer: IntersectionObserver | undefined;
+    let previousSize = '';
+    const surfaces = Array.from(document.querySelectorAll<HTMLElement>('.hero, .invitation, .story-cover, .next-story, [data-header-media]'));
+    function observeSurfaces() {
       frame = 0;
       const bounds = header.current?.getBoundingClientRect();
       if (!bounds) return;
-      const middle = Math.max(0, bounds.top) + bounds.height / 2;
-      setOverMedia(surfaces.some(surface => {
+      const width = document.documentElement.clientWidth;
+      const height = document.documentElement.clientHeight;
+      const middle = Math.min(height - 1, Math.max(0, bounds.top + bounds.height / 2));
+      const size = `${width}:${height}:${middle}`;
+      if (size === previousSize) return;
+      previousSize = size;
+      observer?.disconnect();
+      const overlapping = new Set<Element>();
+      setOverMedia(false);
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) overlapping.add(entry.target);
+          else overlapping.delete(entry.target);
+        }
+        setOverMedia(overlapping.size > 0);
+      }, { rootMargin: `-${middle}px 0px -${height - middle - 1}px 0px` });
+      for (const surface of surfaces) {
         const rect = surface.getBoundingClientRect();
-        return rect.width >= document.documentElement.clientWidth * .9 && rect.left <= document.documentElement.clientWidth * .05 && rect.top <= middle && rect.bottom > middle;
-      }));
+        if (rect.width >= width * .9 && rect.left <= width * .05) observer.observe(surface);
+      }
     }
-    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
+    function schedule() { if (!frame) frame = requestAnimationFrame(observeSurfaces); }
+    observeSurfaces();
     window.addEventListener('resize', schedule);
-    const observer = new ResizeObserver(schedule);
-    surfaces.forEach(surface => observer.observe(surface));
-    if (header.current) observer.observe(header.current);
+    const resizeObserver = new ResizeObserver(schedule);
+    if (header.current) resizeObserver.observe(header.current);
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('scroll', schedule);
+      observer?.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener('resize', schedule);
     };
   }, [pathname]);
