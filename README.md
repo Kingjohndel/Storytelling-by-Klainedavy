@@ -109,3 +109,9 @@ Official photography link: https://www.facebook.com/StorytellingByKlaineDav
 - `scripts/` and `build/`: shared development, build and verification tools.
 
 Install dependencies and run all npm commands from this repository root. The app remains one Vinext/Cloudflare deployment; the frontend API route delegates to `backend/inquiry.ts`.
+
+## Deploy on Vercel
+
+Import this GitHub repository with Root Directory set to the repository root (`./`), not `frontend`. The checked-in `vercel.json` selects Next.js, runs `npm ci` then `npm run build:vercel`, and uses `frontend/.next`. Node.js is pinned to 24.x.
+
+If the project has old dashboard overrides, reset them or match those values, then redeploy the latest main commit. Do not set the output to `dist`: that is the separate Cloudflare/Vinext build. This configuration keeps the backend inquiry route in the same Vercel deployment. FormSubmit activation and inbox verification remain required.

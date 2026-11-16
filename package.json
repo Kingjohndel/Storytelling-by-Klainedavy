@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.13.0"
+    "node": "24.x"
   },
   "scripts": {
     "install:ci": "node scripts/install-ci.mjs",
@@ -13,7 +13,8 @@
     "lint": "eslint frontend backend build --ignore-pattern dist --ignore-pattern .next --config frontend/eslint.config.mjs",
     "db:generate": "drizzle-kit generate --config backend/drizzle.config.ts",
     "typecheck": "tsc --noEmit -p frontend/tsconfig.json",
-    "test": "node --experimental-strip-types --test scripts/inquiry*.test.mjs"
+    "test": "node --experimental-strip-types --test scripts/inquiry*.test.mjs",
+    "build:vercel": "next build frontend --webpack"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
