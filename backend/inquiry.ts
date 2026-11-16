@@ -71,7 +71,12 @@ export async function GET() {
 export async function POST(request: Request) {
   // Browsers send Origin for JSON POSTs. No CORS endpoint is exposed.
   const origin = request.headers.get("origin");
-  if (origin !== new URL(request.url).origin || request.headers.get("sec-fetch-site") === "cross-site") {
+  const requestUrl = new URL(request.url);
+  // Next.js can use an internal hostname behind a hosting proxy.
+  const publicOrigin = request.headers.get("host")
+    ? `${requestUrl.protocol}//${request.headers.get("host")}`
+    : requestUrl.origin;
+  if ((origin !== requestUrl.origin && origin !== publicOrigin) || request.headers.get("sec-fetch-site") === "cross-site") {
     return json({ error: "Please send your inquiry from this website." }, 403);
   }
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {

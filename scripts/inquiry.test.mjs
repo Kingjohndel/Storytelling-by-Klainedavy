@@ -118,3 +118,12 @@ test('rate limiting stops a sixth preparation attempt from the same IP', async (
   for (let i = 0; i < 5; i++) assert.equal((await route.POST(request(valid(), { 'cf-connecting-ip': '198.51.100.1' }))).status, 200);
   assert.equal((await route.POST(request(valid(), { 'cf-connecting-ip': '198.51.100.1' }))).status, 429);
 });
+
+test('hosting proxy hostname accepts the real same-origin page only', async () => {
+  const payload = valid();
+  const make = origin => new Request('https://internal.example/api/inquiry', {
+    method: 'POST', headers: { origin, host: 'journal.example', 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.42' }, body: JSON.stringify(payload),
+  });
+  assert.equal((await route.POST(make('https://journal.example'))).status, 200);
+  assert.equal((await route.POST(make('https://other.example'))).status, 403);
+});
