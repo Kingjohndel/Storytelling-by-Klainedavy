@@ -1,10 +1,24 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { business } from '../lib/content';
 export function Wordmark({ placement = 'header' }: { placement?: 'header' | 'footer' }) {
-  return <span className="brand-logo supplied-wordmark" data-placement={placement} aria-hidden="true"><svg viewBox="400 765 910 185" width="910" height="185" focusable="false"><image href="/images/storytelling-logo.png" width="1688" height="1688" /></svg></span>;
+  const id = useId().replace(/:/g, '');
+  return <span className="brand-logo supplied-wordmark" data-placement={placement} aria-hidden="true">
+    <svg viewBox="400 765 910 185" width="910" height="185" focusable="false">
+      <defs>
+        <filter id={`${id}-ink`} colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="-.299 -.587 -.114 0 1  -.299 -.587 -.114 0 1  -.299 -.587 -.114 0 1  0 0 0 1 0" />
+          <feComponentTransfer><feFuncR type="gamma" exponent=".8" /><feFuncG type="gamma" exponent=".8" /><feFuncB type="gamma" exponent=".8" /></feComponentTransfer>
+        </filter>
+        <mask id={`${id}-logo`} maskUnits="userSpaceOnUse" x="400" y="765" width="910" height="185" style={{ maskType: 'luminance' }}>
+          <image href="/images/storytelling-logo.png" width="1688" height="1688" filter={`url(#${id}-ink)`} />
+        </mask>
+      </defs>
+      <rect x="400" y="765" width="910" height="185" fill="currentColor" mask={`url(#${id}-logo)`} />
+    </svg>
+  </span>;
 }
 export function Header() {
   const pathname = usePathname();

@@ -602,19 +602,18 @@ main .invitation .invitation-copy{
  .lens-backdrop img{filter:none;animation:none}
 }
 
-/* Frame the supplied artwork without its surrounding white canvas. */
-.supplied-wordmark{display:block;mix-blend-mode:multiply}
+/* The supplied artwork uses clean ink in the current surface color. */
+.supplied-wordmark{display:block;line-height:0}
 .supplied-wordmark svg{display:block;width:100%;height:auto;overflow:hidden}
-.site-header .supplied-wordmark{width:260px}
-.site-header{grid-template-columns:minmax(0,1fr) 280px minmax(0,1fr)}
-.site-header.over-media .supplied-wordmark{filter:invert(1);mix-blend-mode:screen}
-.footer .supplied-wordmark{width:220px}
+.site-header .supplied-wordmark{width:320px}
+.site-header{grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);column-gap:28px}
+.footer .supplied-wordmark{width:260px}
 @media(max-width:1024px){
- .site-header{grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr)}
- .site-header .supplied-wordmark{width:220px}
+ .site-header{grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);column-gap:12px}
+ .site-header .supplied-wordmark{width:260px}
 }
 @media(max-width:760px){
- .site-header{grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr)}
- .site-header .supplied-wordmark{width:180px}
+ .site-header{grid-template-columns:minmax(0,1fr) clamp(170px,54vw,230px) minmax(0,1fr)}
+ .site-header .supplied-wordmark{width:100%}
  body:has(main .invitation)>.footer .supplied-wordmark{width:180px}
 }
