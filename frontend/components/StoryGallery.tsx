@@ -116,7 +116,7 @@ export default function StoryGallery({ story }: { story: Story }) {
                 {chapter.text && <p>{chapter.text}</p>}
               </section>
             ))}
-            <figure className={`gallery-figure layout-${photo.layout || "wide"}`}>
+            <figure className={`gallery-figure reveal layout-${photo.layout || "wide"}`}>
               <button
                 type="button"
                 className="gallery-trigger"

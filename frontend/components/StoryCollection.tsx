@@ -4,7 +4,7 @@ import { publishedStories } from '../lib/content';
 import { StoryCard } from './Photography';
 export default function StoryCollection() {
   const [category,setCategory]=useState('All stories'); const [query,setQuery]=useState('');
-  const categories=['All stories',...new Set(publishedStories.map(s=>s.category))];
+  const categories=['All stories','Wedding','Prenup'];
   const filtered=useMemo(()=>publishedStories.filter(story=>(category==='All stories'||story.category===category)&&`${story.title} ${story.category} ${story.location||''}`.toLowerCase().includes(query.trim().toLowerCase())),[category,query]);
   const columnEnd = Math.ceil(filtered.length / 3);
   const middleEnd = Math.max(columnEnd, Math.floor(filtered.length * 2 / 3));
