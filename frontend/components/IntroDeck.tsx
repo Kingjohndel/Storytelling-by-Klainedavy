@@ -4,10 +4,10 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Photo } from './Photography';
 
 const photos = [
-  {file:'couple',alt:'A couple facing each other beneath a veil'},
-  {file:'hands',alt:'A hand brushing through tall grass'},
-  {file:'film-toast',alt:'Wedding guests sharing a toast'},
-  {file:'film-cliffs',alt:'A green coastal ridge overlooking the sea'},
+  { file: 'gian-kath.svg', alt: 'Gian and Kath holding hands beneath a white archway on their wedding day' },
+  { file: 'bon-sarah/bon-sarah27.svg', alt: 'Sarah with a white parasol beneath flowering branches' },
+  { file: 'marvin-fara-joy/marvin-fara-joy28.svg', alt: 'Marvin and Fara Joy kissing at their ceremony' },
+  { file: 'gian-kath/gian-kath14.svg', alt: 'Kath seated in a white chair holding her bouquet' },
 ];
 
 export default function IntroDeck() {

@@ -52,7 +52,7 @@ export default function BehindLens() {
             aria-label={`${i + 1} of ${slides.length}: ${item.title}`}>
             <figure onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}>
               <Photo photo={item.image} />
-              <figcaption>Visual study · the approach behind the photographs</figcaption>
+              <figcaption>{item.image.caption}</figcaption>
             </figure>
             <div className="lens-note">
               <span className="eyebrow">{item.label}</span><h3>{item.title}</h3><p>{item.text}</p>

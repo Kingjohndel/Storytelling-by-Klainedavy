@@ -201,9 +201,9 @@ export const journalFeature = {
 export const behindLens = {
   videoSrc: '', // Optional local MP4 path; the visitor starts playback using the video controls.
   slides: [
-    { title: 'It begins with listening.', label: '01 / A human connection', text: 'What matters to you? Who do you want close? The approach begins with a conversation about the people, places, and little things you hope to remember.', image: { file: 'couple', alt: 'A couple facing each other beneath a veil', position: '60% 50%' } },
-    { title: 'Room for the unscripted.', label: '02 / A thoughtful eye', text: 'A familiar hand. An unexpected laugh. A moment of stillness. Make room for the small gestures that give a photographic story its own rhythm.', image: { file: 'hands', alt: 'A hand brushing through tall grass', position: '50% 50%' } },
-    { title: 'The whole feeling.', label: '03 / A way of seeing', text: 'Move between the wide view and the quiet detail. Let a sequence of photographs hold the atmosphere, the surroundings, and the feeling of being there.', image: { file: 'landscape', alt: 'A couple surrounded by tall forest trees', position: '65% 50%' } },
+    { title: 'It begins with listening.', label: '01 / A human connection', text: 'What matters to you? Who do you want close? The approach begins with a conversation about the people, places, and little things you hope to remember.', image: { file: 'marvin-fara-joy/marvin-fara-joy30.svg', alt: 'Marvin leaning close to Fara Joy', caption: 'Marvin & Fara Joy' } },
+    { title: 'Room for the unscripted.', label: '02 / A thoughtful eye', text: 'A familiar hand. An unexpected laugh. A moment of stillness. Make room for the small gestures that give a photographic story its own rhythm.', image: { file: 'bon-sarah/bon-sarah33.svg', alt: 'Sarah laughing with her friends', caption: 'Bon & Sarah' } },
+    { title: 'The whole feeling.', label: '03 / A way of seeing', text: 'Move between the wide view and the quiet detail. Let a sequence of photographs hold the atmosphere, the surroundings, and the feeling of being there.', image: { file: 'marvin-fara-joy/marvin-fara-joy31.svg', alt: 'Marvin and Fara Joy holding hands in the garden doorway', caption: 'Marvin & Fara Joy' } },
   ],
 };
 
