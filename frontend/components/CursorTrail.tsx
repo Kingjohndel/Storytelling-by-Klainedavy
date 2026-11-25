@@ -26,11 +26,11 @@ export default function CursorTrail() {
       clearTimeout(timer); cancelAnimationFrame(frame); frame = 0;
     }
     function enterMedia(event: PointerEvent) {
-      if (event.target instanceof Element && event.target.closest('video')) hide();
+      if (event.target instanceof Element && event.target.closest('video,.story-film-frame')) hide();
     }
     function move(event: PointerEvent) {
       const target = event.target as Element;
-      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || target.closest('video,:disabled,[aria-disabled=true]')) { hide(); return; }
+      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || target.closest('video,.story-film-frame,:disabled,[aria-disabled=true]')) { hide(); return; }
       // Native dialogs occupy the top layer, so render the plane inside the active dialog.
       const nextHost = target.closest<HTMLElement>('dialog[open]') || document.body;
       if (container !== nextHost) { hide(); container = nextHost; setHost(nextHost); }
@@ -53,7 +53,7 @@ export default function CursorTrail() {
       timer = setTimeout(() => cursor.current?.removeAttribute('data-moving'), 220);
     }
     function down(event: PointerEvent) {
-      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || (event.target as Element).closest('video,:disabled,[aria-disabled=true]')) return;
+      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || (event.target as Element).closest('video,.story-film-frame,:disabled,[aria-disabled=true]')) return;
       cursor.current?.setAttribute('data-pressed', '');
       const node = bubble.current;
       if (!node || reducedMotion.matches) return;
