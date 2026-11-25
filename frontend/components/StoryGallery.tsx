@@ -1,8 +1,44 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { imagePath, type Story } from "../lib/content";
 import { Photo } from "./Photography";
+import assets from "../ASSET-SOURCES.json";
+
+const aspectRatios = new Map(assets.assets.map(({ name, width, height }) => [name, width / height]));
+
+function galleryRows(photos: Story["photographs"], start: number, end: number, ratios: number[]) {
+  const indices = Array.from({ length: end - start }, (_, index) => start + index);
+  const portraits = indices.filter(index => ratios[index] < 1);
+  const rows: number[][] = [];
+  const used = new Set<number>();
+  function addRow(indices: number[]) {
+    indices.sort((first, second) => first - second);
+    indices.forEach(index => used.add(index));
+    rows.push(indices);
+  }
+  for (let index = 0; index + 1 < portraits.length; index += 2) {
+    addRow(portraits.slice(index, index + 2));
+  }
+  if (portraits.length % 2) {
+    const portrait = portraits[portraits.length - 1];
+    const candidates = indices.filter(index =>
+      !used.has(index) && index !== portrait && photos[index].layout !== "detail"
+    );
+    const companion = candidates.reduce<number | undefined>((closest, index) =>
+      closest === undefined || Math.abs(index - portrait) < Math.abs(closest - portrait) ? index : closest,
+    undefined);
+    addRow(companion !== undefined ? [portrait, companion] : [portrait]);
+  }
+  for (const index of indices) {
+    if (used.has(index)) continue;
+    const next = index + 1;
+    const canPair = next < end && !used.has(next) &&
+      photos[index].layout === "paired" && photos[next].layout === "paired";
+    addRow(canPair ? [index, next] : [index]);
+  }
+  return rows.sort((first, second) => first[0] - second[0]);
+}
 
 export default function StoryGallery({ story }: { story: Story }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -13,23 +49,20 @@ export default function StoryGallery({ story }: { story: Story }) {
   const titleId = `${story.slug}-lightbox-title`;
   const captionId = `${story.slug}-lightbox-caption`;
   const isOpen = activeIndex !== null;
-  const photograph = activeIndex === null ? null : story.photographs[activeIndex];
   const count = story.photographs.length;
-
-  // Pair adjacent photos in reading order. A chapter starts a fresh row.
-  const chapterStarts = new Set(story.chapters?.map(chapter => chapter.before));
-  const pairedPhotos = new Set<number>();
-  for (let index = 0; index + 1 < count; index++) {
-    const first = story.photographs[index].layout;
-    const second = story.photographs[index + 1].layout;
-    if ((first === "paired" || first === "portrait") &&
-        (second === "paired" || second === "portrait") &&
-        !chapterStarts.has(index + 1)) {
-      pairedPhotos.add(index);
-      pairedPhotos.add(++index);
-    }
-  }
-
+  const ratios = story.photographs.map(photo =>
+    aspectRatios.get(photo.file) || (photo.layout === "portrait" ? 2 / 3 : 3 / 2)
+  );
+  const chapterStarts = [...new Set([0, ...(
+    story.chapters?.map(chapter => chapter.before).filter(index => index >= 0 && index < count) ?? []
+  )])].sort((first, second) => first - second);
+  const sections = chapterStarts.map((start, index) => ({
+    start,
+    rows: galleryRows(story.photographs, start, chapterStarts[index + 1] ?? count, ratios),
+  }));
+  const viewingOrder = sections.flatMap(section => section.rows.flat());
+  const viewingPositions = new Map(viewingOrder.map((index, position) => [index, position]));
+  const photograph = activeIndex === null ? null : story.photographs[viewingOrder[activeIndex]];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -123,31 +156,46 @@ export default function StoryGallery({ story }: { story: Story }) {
   return (
     <>
       <div className="story-gallery" aria-label={`Photographs from ${story.title}`}>
-        {story.photographs.map((photo, index) => (
-          <Fragment key={`${photo.file}-${index}`}>
-            {story.chapters?.filter(chapter => chapter.before === index).map((chapter, chapterIndex) => (
-              <section className="chapter" key={`${index}-${chapterIndex}`}>
+        {sections.map(({ start, rows }) => (
+          <Fragment key={start}>
+            {story.chapters?.filter(chapter => chapter.before === start).map((chapter, index) => (
+              <section className="chapter" key={index}>
                 <h2>{chapter.title}</h2>
                 {chapter.text && <p>{chapter.text}</p>}
               </section>
             ))}
-            <figure className={`gallery-figure reveal layout-${photo.layout || "wide"}`}
-              data-paired={pairedPhotos.has(index) || undefined}>
-              <button
-                type="button"
-                className="gallery-trigger"
-                aria-label={`Open photograph ${index + 1} of ${count}: ${photo.alt}`}
-                aria-haspopup="dialog"
-                onClick={event => {
-                  triggerRef.current = event.currentTarget;
-                  setActiveIndex(index);
-                }}
+            {rows.map(row => (
+              <div
+                className="gallery-row"
+                key={row[0]}
+                style={row.length === 2 ? {
+                  "--gallery-columns": row.map(index => `minmax(0, ${ratios[index]}fr)`).join(" "),
+                } as CSSProperties : undefined}
               >
-                <Photo photo={photo} />
-                <span className="gallery-zoom" aria-hidden="true">+</span>
-              </button>
-              {photo.caption && <figcaption>{photo.caption}</figcaption>}
-            </figure>
+                {row.map(index => {
+                  const photo = story.photographs[index];
+                  const position = viewingPositions.get(index) ?? index;
+                  return (
+                    <figure className={`gallery-figure reveal layout-${photo.layout || "wide"}`} key={index}>
+                      <button
+                        type="button"
+                        className="gallery-trigger"
+                        aria-label={`Open photograph ${position + 1} of ${count}: ${photo.alt}`}
+                        aria-haspopup="dialog"
+                        onClick={event => {
+                          triggerRef.current = event.currentTarget;
+                          setActiveIndex(position);
+                        }}
+                      >
+                        <Photo photo={photo} />
+                        <span className="gallery-zoom" aria-hidden="true">+</span>
+                      </button>
+                      {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                    </figure>
+                  );
+                })}
+              </div>
+            ))}
           </Fragment>
         ))}
         {story.quotation && (
