@@ -291,6 +291,7 @@ main .lens-note .text-link{--liquid-color:var(--ivory);--liquid-ink:var(--ink);m
 @media(hover:hover) and (pointer:fine){
  body,body *{cursor:url('/branding/paper-plane-cursor-small.svg') 3 3,auto}
  html[data-plane-cursor] body,html[data-plane-cursor] body *{cursor:none}
+ body video,html[data-plane-cursor] body video{cursor:revert}
  body button:disabled,body [aria-disabled=true]{cursor:not-allowed}
 }
 .paper-plane-pointer{position:fixed;left:0;top:0;width:28px;height:28px;z-index:2147483647;pointer-events:none;mix-blend-mode:normal;opacity:0}

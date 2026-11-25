@@ -25,9 +25,12 @@ export default function CursorTrail() {
       cursor.current?.removeAttribute('data-pressed');
       clearTimeout(timer); cancelAnimationFrame(frame); frame = 0;
     }
+    function enterMedia(event: PointerEvent) {
+      if (event.target instanceof Element && event.target.closest('video')) hide();
+    }
     function move(event: PointerEvent) {
       const target = event.target as Element;
-      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || target.closest(':disabled,[aria-disabled=true]')) { hide(); return; }
+      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || target.closest('video,:disabled,[aria-disabled=true]')) { hide(); return; }
       // Native dialogs occupy the top layer, so render the plane inside the active dialog.
       const nextHost = target.closest<HTMLElement>('dialog[open]') || document.body;
       if (container !== nextHost) { hide(); container = nextHost; setHost(nextHost); }
@@ -50,7 +53,7 @@ export default function CursorTrail() {
       timer = setTimeout(() => cursor.current?.removeAttribute('data-moving'), 220);
     }
     function down(event: PointerEvent) {
-      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || (event.target as Element).closest(':disabled,[aria-disabled=true]')) return;
+      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || (event.target as Element).closest('video,:disabled,[aria-disabled=true]')) return;
       cursor.current?.setAttribute('data-pressed', '');
       const node = bubble.current;
       if (!node || reducedMotion.matches) return;
@@ -63,6 +66,7 @@ export default function CursorTrail() {
       ], { duration: 620, easing: 'cubic-bezier(.16,.65,.3,1)' });
     }
     function up() { cursor.current?.removeAttribute('data-pressed'); }
+    document.addEventListener('pointerover', enterMedia, { passive: true });
     document.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerdown', down, { passive: true });
     document.addEventListener('pointerup', up, { passive: true });
@@ -73,6 +77,7 @@ export default function CursorTrail() {
     enabled.addEventListener('change', hide);
     return () => {
       hide();
+      document.removeEventListener('pointerover', enterMedia);
       document.removeEventListener('pointermove', move);
       document.removeEventListener('pointerdown', down);
       document.removeEventListener('pointerup', up);
