@@ -1,7 +1,8 @@
+import WeddingFilms from '../components/WeddingFilms';
 import IntroDeck from '../components/IntroDeck';
 import type { Metadata } from 'next';
 import { Photo, Invitation, BackgroundFilm } from '../components/Photography';
-import { business, journalFeature } from '../lib/content';
+import { journalFeature } from '../lib/content';
 import BehindLens from '../components/BehindLens';
 export const metadata: Metadata = { title: 'Wedding stories, held in photographs', description: 'A wedding photography journal by Storytelling By KlaineDavy. Explore a thoughtful approach to the people, promises and little moments of a wedding day.' };
 export default function Home() { return <main id="main" className="wedding-home">
@@ -16,7 +17,7 @@ export default function Home() { return <main id="main" className="wedding-home"
     <div className="journal-feature-shade" />
     <div className="journal-feature-copy"><span className="eyebrow">Private preview / Wedding highlights</span><h2 id="journal-feature-title">Love, in the<br /><em>little things.</em></h2><p>Wander through the light, the closeness,<br className="desktop-only" /> and the details worth remembering.</p><a className="cta-roomy button button-light" href="/stories">Explore all stories</a></div>
   </section>
-  <section className="interlude"><div className="interlude-heading"><h2>A whole day.<br /><em>A thousand details.</em></h2><p>A wedding story is more than the ceremony.<br />There is beauty in every pause, gesture, and place.</p></div><div className="interlude-strip"><figure><Photo photo={{file:'film-prep',alt:'A groom getting ready beside a window'}}/><figcaption>01 — The closeness</figcaption></figure><figure><Photo photo={{file:'detail',alt:'A groom adjusting his bow tie'}}/><figcaption>02 — The thoughtful details</figcaption></figure><figure><Photo photo={{file:'film-toast',alt:'Wedding guests sharing a toast'}}/><figcaption>03 — A moment together</figcaption></figure><figure><Photo photo={{file:'film-cliffs',alt:'A green coastal ridge overlooking the sea'}}/><figcaption>04 — A place in your story</figcaption></figure></div>{business.previewMode && <p className="interlude-footnote">Illustrative visual studies · your wedding photographs will make these pages yours</p>}</section>
+  <WeddingFilms />
   <BehindLens />
   <Invitation id="create-your-story" />
 </main>; }
