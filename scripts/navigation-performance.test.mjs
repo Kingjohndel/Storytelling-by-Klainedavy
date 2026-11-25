@@ -39,7 +39,7 @@ test('header changes contrast at media boundaries without scroll listeners or re
   assert.equal(disconnected, true);
 });
 
-test('contact button lets client navigation start immediately', async () => {
+test('contact button uses native navigation without delaying the click', async () => {
   let prevented = false, flying = false;
   const react = {
     createElement: (tag, props) => ({ tag, props }), useEffect() {},
@@ -54,5 +54,6 @@ test('contact button lets client navigation start immediately', async () => {
   button.props.onClick({ button: 0, preventDefault() { prevented = true; } });
   assert.equal(prevented, false);
   assert.equal(flying, true);
+  assert.equal(button.tag, 'a');
   assert.equal(button.props.href, '/inquire');
 });

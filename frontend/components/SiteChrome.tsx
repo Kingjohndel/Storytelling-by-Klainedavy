@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { business } from '../lib/content';
 export function Wordmark({ placement = 'header' }: { placement?: 'header' | 'footer' }) {
@@ -129,16 +128,16 @@ export function Header() {
       });
     };
   }, [open]);
-  return <><Link className="skip-link" href="#main">Skip to content</Link>
+  return <><a className="skip-link" href="#main">Skip to content</a>
     <header ref={header} className={`site-header ${overMedia && !open ? 'over-media' : ''} ${open ? 'menu-is-open' : ''}`}>
       <nav aria-label="Stories and photographer" className="desktop-nav desktop-nav-left">
-        <Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>Behind the Lens</Link>
-        <Link href="/stories" aria-current={pathname?.startsWith('/stories') ? 'page' : undefined}>Stories</Link>
+        <a href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>Behind the Lens</a>
+        <a href="/stories" aria-current={pathname?.startsWith('/stories') ? 'page' : undefined}>Stories</a>
       </nav>
-      <Link className="brand" href="/" aria-label={`${business.name} — home`}><Wordmark /></Link>
+      <a className="brand" href="/" aria-label={`${business.name} — home`}><Wordmark /></a>
       <nav aria-label="Experience and contact" className="desktop-nav desktop-nav-right">
-        <Link href="/experience" aria-current={pathname === '/experience' ? 'page' : undefined}>The Experience</Link>
-        <Link href="/inquire" aria-current={pathname === '/inquire' ? 'page' : undefined}>Contact</Link>
+        <a href="/experience" aria-current={pathname === '/experience' ? 'page' : undefined}>The Experience</a>
+        <a href="/inquire" aria-current={pathname === '/inquire' ? 'page' : undefined}>Contact</a>
       </nav>
       <button ref={toggle} type="button" className="menu-toggle" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => { focusAfterClose.current = toggle.current; setOpen(!open); }}>{open ? 'Close' : 'Menu'} <span aria-hidden="true">{open ? '×' : '☰'}</span></button>
     </header>
@@ -147,10 +146,10 @@ export function Header() {
         focusAfterClose.current = null;
         setOpen(false);
       }
-    }}><span className="eyebrow">Turn the page</span><Link href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home <span aria-hidden="true">01</span></Link><Link href="/stories" aria-current={pathname?.startsWith('/stories') ? 'page' : undefined}>The Stories <span aria-hidden="true">02</span></Link><Link href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>Behind the Lens <span aria-hidden="true">03</span></Link><Link href="/experience" aria-current={pathname === '/experience' ? 'page' : undefined}>The Experience <span aria-hidden="true">04</span></Link><Link href="/inquire" aria-current={pathname === '/inquire' ? 'page' : undefined}>Tell Me Your Story <span aria-hidden="true">↗</span></Link><p>A living journal, told in photographs.</p></nav>
+    }}><span className="eyebrow">Turn the page</span><a href="/" aria-current={pathname === '/' ? 'page' : undefined}>Home <span aria-hidden="true">01</span></a><a href="/stories" aria-current={pathname?.startsWith('/stories') ? 'page' : undefined}>The Stories <span aria-hidden="true">02</span></a><a href="/about" aria-current={pathname === '/about' ? 'page' : undefined}>Behind the Lens <span aria-hidden="true">03</span></a><a href="/experience" aria-current={pathname === '/experience' ? 'page' : undefined}>The Experience <span aria-hidden="true">04</span></a><a href="/inquire" aria-current={pathname === '/inquire' ? 'page' : undefined}>Tell Me Your Story <span aria-hidden="true">↗</span></a><p>A living journal, told in photographs.</p></nav>
   </>;
 }
-export function Footer() { return <footer className="footer"><div className="footer-top"><Link className="brand" href="/" aria-label={business.name}><Wordmark placement="footer" /></Link><p>A living journal,<br /><em>told in photographs.</em></p><div className="footer-links"><Link href="/stories">The Stories</Link><Link href="/about">Behind the Lens</Link><Link href="/experience">The Experience</Link><Link href="/inquire">Get in Touch ↗</Link></div><Link href={business.facebook} target="_blank" rel="noopener noreferrer" className="facebook-link">Find the photography<br />on Facebook ↗</Link></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {business.name}</span><span>Made for the moments that matter.</span><Link href="/privacy">Privacy & image credits</Link></div></footer>; }
+export function Footer() { return <footer className="footer"><div className="footer-top"><a className="brand" href="/" aria-label={business.name}><Wordmark placement="footer" /></a><p>A living journal,<br /><em>told in photographs.</em></p><div className="footer-links"><a href="/stories">The Stories</a><a href="/about">Behind the Lens</a><a href="/experience">The Experience</a><a href="/inquire">Get in Touch ↗</a></div><a href={business.facebook} target="_blank" rel="noopener noreferrer" className="facebook-link">Find the photography<br />on Facebook ↗</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {business.name}</span><span>Made for the moments that matter.</span><a href="/privacy">Privacy & image credits</a></div></footer>; }
 export function RevealObserver() {
   const pathname = usePathname();
   useEffect(() => {

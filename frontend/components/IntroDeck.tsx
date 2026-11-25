@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Photo } from './Photography';
 
 const photos = [
-  { file: 'gian-kath.svg', alt: 'Gian and Kath holding hands beneath a white archway on their wedding day' },
-  { file: 'bon-sarah/bon-sarah27.svg', alt: 'Sarah with a white parasol beneath flowering branches' },
-  { file: 'marvin-fara-joy/marvin-fara-joy28.svg', alt: 'Marvin and Fara Joy kissing at their ceremony' },
-  { file: 'gian-kath/gian-kath14.svg', alt: 'Kath seated in a white chair holding her bouquet' },
+  { file: 'intro-deck/wedding-rings', alt: 'Newlyweds smiling and showing their wedding rings' },
+  { file: 'intro-deck/ralph-jayneth', alt: 'Ralph and Jayneth touch foreheads beneath a golden veil' },
+  { file: 'intro-deck/gian-kath', alt: 'Gian and Kath holding hands beneath a white archway on their wedding day' },
+  { file: 'intro-deck/forehead-kiss', alt: 'A couple in white sharing a forehead kiss' },
+  { file: 'intro-deck/garden-fence', alt: 'A couple smiling at each other over a white garden fence', fit: 'contain' },
 ];
 
 export default function IntroDeck() {
@@ -50,10 +51,10 @@ export default function IntroDeck() {
       const depth = (index - active + photos.length) % photos.length;
       return <button type="button" key={photo.file} className="intro-deck-card"
         data-depth={depth} data-leaving={index === leaving || undefined}
-        style={{ '--depth': depth } as CSSProperties}
-        aria-label={depth === 0 ? 'Show next photograph' : 'Show photograph: ' + photo.alt}
+        style={{ '--depth': depth, '--card-count': photos.length, '--photo-fit': photo.fit } as CSSProperties}
+        aria-label="Show next photograph"
         onClick={event => {
-          setDeck(({ active }) => ({ active: index === active ? (active + 1) % photos.length : index, leaving: active }));
+          setDeck(({ active }) => ({ active: (active + 1) % photos.length, leaving: active }));
           if (event.detail) event.currentTarget.blur();
         }}>
         <Photo photo={photo} />
