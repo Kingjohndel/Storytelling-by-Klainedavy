@@ -85,7 +85,7 @@
 }
 .play::before { content: ""; border: 8px solid transparent; border-left: 13px solid currentColor; border-right: 0; margin-left: 3px; }
 .card[data-position="0"] .play { transform: translate(-50%, -50%); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .card:not([data-position="0"]):hover { --card-scale: .89301; }
   .poster:hover img { opacity: 1; filter: none; scale: 1.03; }
   .poster:hover .play { background: #151e19e0; }
@@ -96,7 +96,10 @@
 .navigation, .dots { display: flex; justify-content: center; align-items: center; }
 .navigation { gap: 12px; margin-top: clamp(14px, 2svh, 26px); }
 .navigation button { background: transparent; color: inherit; min-width: 44px; min-height: 44px; border: 1px solid currentColor; border-radius: 50%; }
-.navigation button:hover { background: #fff2; }
+@media (hover: hover) and (pointer: fine) {
+  .navigation button:hover { background: #fff2; }
+}
+.navigation button:active { background: #fff3; }
 .dots button { border: 0; display: grid; place-items: center; }
 .dots button::after { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 10px; opacity: .55; transition: width 240ms, opacity 240ms; }
 .dots button[aria-current]::after { width: 19px; opacity: 1; }
