@@ -47,8 +47,11 @@ export default function WeddingFilms() {
         select(active + (event.key === 'ArrowRight' ? 1 : -1));
       }}>
       <header className={styles.heading}>
-        <span className="eyebrow">UNSCRIPTED. UNFORGETTABLE.</span>
-        <h2 id="wedding-films-title">THIS IS WHERE YOUR MOMENTS<br className={styles.lineBreak} />{' '}BECOME SOMETHING <em>Timeless.</em></h2>
+        <span className={`eyebrow ${styles.eyebrow}`}>UNSCRIPTED. UNFORGETTABLE.</span>
+        <h2 id="wedding-films-title">
+          <span>THIS IS WHERE YOUR MOMENTS</span>{' '}
+          <span>BECOME SOMETHING <em>Timeless.</em></span>
+        </h2>
       </header>
       <div className={styles.stage} data-dragging={drag !== 0} data-playing={playing}
         style={{ '--drag': `${drag}px` } as CSSProperties}
