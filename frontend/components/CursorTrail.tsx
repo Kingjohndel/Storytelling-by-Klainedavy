@@ -27,7 +27,7 @@ export default function CursorTrail() {
     }
     function move(event: PointerEvent) {
       const target = event.target as Element;
-      if (!enabled.matches || event.pointerType !== 'mouse' || target.closest(':disabled,[aria-disabled=true]')) { hide(); return; }
+      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || target.closest(':disabled,[aria-disabled=true]')) { hide(); return; }
       // Native dialogs occupy the top layer, so render the plane inside the active dialog.
       const nextHost = target.closest<HTMLElement>('dialog[open]') || document.body;
       if (container !== nextHost) { hide(); container = nextHost; setHost(nextHost); }
@@ -50,7 +50,7 @@ export default function CursorTrail() {
       timer = setTimeout(() => cursor.current?.removeAttribute('data-moving'), 220);
     }
     function down(event: PointerEvent) {
-      if (!enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || (event.target as Element).closest(':disabled,[aria-disabled=true]')) return;
+      if (document.fullscreenElement || !enabled.matches || event.pointerType !== 'mouse' || event.button !== 0 || (event.target as Element).closest(':disabled,[aria-disabled=true]')) return;
       cursor.current?.setAttribute('data-pressed', '');
       const node = bubble.current;
       if (!node || reducedMotion.matches) return;
@@ -67,6 +67,7 @@ export default function CursorTrail() {
     document.addEventListener('pointerdown', down, { passive: true });
     document.addEventListener('pointerup', up, { passive: true });
     document.addEventListener('close', hide, true);
+    document.addEventListener('fullscreenchange', hide);
     document.documentElement.addEventListener('pointerleave', hide);
     window.addEventListener('blur', hide);
     enabled.addEventListener('change', hide);
@@ -76,6 +77,7 @@ export default function CursorTrail() {
       document.removeEventListener('pointerdown', down);
       document.removeEventListener('pointerup', up);
       document.removeEventListener('close', hide, true);
+      document.removeEventListener('fullscreenchange', hide);
       document.documentElement.removeEventListener('pointerleave', hide);
       window.removeEventListener('blur', hide);
       enabled.removeEventListener('change', hide);
@@ -84,7 +86,7 @@ export default function CursorTrail() {
   useEffect(() => {
     const point = lastPoint.current;
     const node = cursor.current;
-    if (!node || !point) return;
+    if (document.fullscreenElement || !node || !point) return;
     node.style.transform = `translate3d(${point.x - 2}px,${point.y - 2}px,0)`;
     node.toggleAttribute('data-hover', point.hover);
     node.setAttribute('data-active', '');
