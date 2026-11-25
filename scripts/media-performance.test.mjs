@@ -29,7 +29,9 @@ for (const mode of ['normal', 'reduced motion', 'save data']) test(`background f
   assert.equal(tree.props.src, undefined);
   const cleanup = effect();
   assert.equal(downloads, 0);
-  intersect([{ isIntersecting: true }]);
+  intersect([{ isIntersecting: true, intersectionRatio: .05 }]);
+  assert.equal(downloads, 0);
+  intersect([{ isIntersecting: true, intersectionRatio: .25 }]);
   assert.equal(downloads, mode === 'normal' ? 1 : 0);
   assert.equal(plays, mode === 'normal' ? 1 : 0);
   document.hidden = true;

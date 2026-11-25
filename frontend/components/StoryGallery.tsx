@@ -16,6 +16,21 @@ export default function StoryGallery({ story }: { story: Story }) {
   const photograph = activeIndex === null ? null : story.photographs[activeIndex];
   const count = story.photographs.length;
 
+  // Pair adjacent photos in reading order. A chapter starts a fresh row.
+  const chapterStarts = new Set(story.chapters?.map(chapter => chapter.before));
+  const pairedPhotos = new Set<number>();
+  for (let index = 0; index + 1 < count; index++) {
+    const first = story.photographs[index].layout;
+    const second = story.photographs[index + 1].layout;
+    if ((first === "paired" || first === "portrait") &&
+        (second === "paired" || second === "portrait") &&
+        !chapterStarts.has(index + 1)) {
+      pairedPhotos.add(index);
+      pairedPhotos.add(++index);
+    }
+  }
+
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!isOpen || !dialog) return;
@@ -116,7 +131,8 @@ export default function StoryGallery({ story }: { story: Story }) {
                 {chapter.text && <p>{chapter.text}</p>}
               </section>
             ))}
-            <figure className={`gallery-figure reveal layout-${photo.layout || "wide"}`}>
+            <figure className={`gallery-figure reveal layout-${photo.layout || "wide"}`}
+              data-paired={pairedPhotos.has(index) || undefined}>
               <button
                 type="button"
                 className="gallery-trigger"

@@ -16,7 +16,10 @@ export default function BackgroundFilm({ clip, className, src, poster }: { clip?
       }
       else video.pause();
     }
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .1 });
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .1;
+      sync();
+    }, { threshold: .1 });
     observer.observe(video);
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);

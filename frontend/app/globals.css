@@ -655,9 +655,45 @@ main .invitation .invitation-copy{
  max-width:40ch;
 }
 
-/* Alternate full spreads and paired photographs without cropping the supplied art. */
-.gallery-figure.layout-paired{grid-column:auto}
-@media(max-width:600px){.gallery-figure.layout-paired{grid-column:1/-1}}
+/* Keep the complete frame, with an editorial measure on larger screens. */
+.story-gallery {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+  gap: clamp(16px, 2.4vw, 32px);
+  align-items: center;
+}
+.story-gallery .gallery-figure {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+}
+.story-gallery .gallery-figure[data-paired] { grid-column: auto; }
+.story-gallery .gallery-figure.layout-detail { max-width: 580px; }
+.story-gallery .gallery-figure:not([data-paired]):is(.layout-paired, .layout-portrait) {
+  max-width: 640px;
+}
+.story-gallery .gallery-trigger {
+  width: fit-content;
+  max-width: 100%;
+  background: transparent;
+}
+.story-gallery .gallery-trigger img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(72svh, 720px);
+  object-fit: contain;
+}
+.story-gallery .chapter { padding-block: clamp(28px, 6vw, 68px); }
+@media (max-width: 600px) {
+  .story-gallery { grid-template-columns: minmax(0, 1fr); }
+  .story-gallery .gallery-figure[data-paired] { grid-column: 1 / -1; }
+  .story-gallery .gallery-trigger img { max-height: min(82svh, 600px); }
+}
 
 .story-film{max-width:1160px;padding:0 24px;margin:0 auto clamp(48px,8vw,100px)}
 .story-film h2{margin-bottom:clamp(16px,3vw,32px);text-align:center}
