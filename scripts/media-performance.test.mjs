@@ -17,7 +17,7 @@ for (const mode of ['normal', 'reduced motion', 'save data']) test(`background f
   };
   const motion = { matches: mode === 'reduced motion', addEventListener() {}, removeEventListener() {} };
   const document = { hidden: false, addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener: name => listeners.delete(name) };
-  const react = { createElement: (tag, props) => ({ tag, props }), useRef: () => ({ current: video }), useEffect: fn => { effect = fn; } };
+  const react = { useState: initial => [initial, () => {}], createElement: (tag, props, ...children) => ({ tag, props, children }), useRef: () => ({ current: video }), useEffect: fn => { effect = fn; } };
   let disconnected = false;
   const context = { React: react, exports: {}, require: () => react, document,
     navigator: { connection: { saveData: mode === 'save data' } }, matchMedia: () => motion,

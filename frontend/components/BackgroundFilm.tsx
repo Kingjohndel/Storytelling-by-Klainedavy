@@ -1,16 +1,17 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-export default function BackgroundFilm({ clip, className, src, poster }: { clip?: string; className: string; src?: string; poster?: string }) {
+export default function BackgroundFilm({ clip, className, src, poster, mobileSrc }: { clip?: string; className: string; src?: string; poster?: string; mobileSrc?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const video = ref.current!;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = matchMedia('(max-width: 767px)');
     let visible = false;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     function sync() {
       if (visible && !document.hidden && !motion.matches && !connection?.saveData) {
-        const source = src || `/media/${clip}.mp4`;
+        const source = (compact.matches && mobileSrc) || src || `/media/${clip}.mp4`;
         if (video.getAttribute('src') !== source) video.src = source;
         video.play().catch(() => {});
       }
@@ -21,9 +22,11 @@ export default function BackgroundFilm({ clip, className, src, poster }: { clip?
       sync();
     }, { threshold: .1 });
     observer.observe(video);
+    compact.addEventListener('change', sync);
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
-    return () => { observer.disconnect(); motion.removeEventListener('change', sync); document.removeEventListener('visibilitychange', sync); video.pause(); };
-  }, [clip, src]);
-  return <video ref={ref} className={className} muted loop playsInline preload="none" poster={poster || `/media/${clip}.jpg`} aria-hidden="true" />;
+    return () => { observer.disconnect(); compact.removeEventListener('change', sync); motion.removeEventListener('change', sync); document.removeEventListener('visibilitychange', sync); video.pause(); };
+  }, [clip, src, mobileSrc]);
+  return <video ref={ref} className={className} muted loop playsInline preload="none"
+    poster={poster || `/media/${clip}.jpg`} aria-hidden="true" />;
 }

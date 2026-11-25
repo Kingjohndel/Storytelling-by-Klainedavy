@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Stories() {
   return <main id="main" className="stories-page">
     <section className="about-film stories-film" data-header-media aria-labelledby="stories-title">
-      <BackgroundFilm clip="cut-2" className="about-film-photo" />
+      <BackgroundFilm className="about-film-photo" src="/media/hero-films/photographic-journal.mp4" mobileSrc="/media/hero-films/photographic-journal-mobile.mp4" poster="/media/hero-films/photographic-journal.webp" />
       <div className="about-film-copy">
         <span className="eyebrow">The photographic journal</span>
         <h1 id="stories-title">A moment.<br /><em>A feeling. A story.</em></h1>

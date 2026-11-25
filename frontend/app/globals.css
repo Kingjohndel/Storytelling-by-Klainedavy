@@ -801,3 +801,25 @@ main .invitation .invitation-copy{
 @keyframes story-caption-enter {
   from { opacity: .6; transform: translateY(40px); }
 }
+
+.wedding-hero .hero-shade {
+  background: linear-gradient(180deg, #10191445, #10191480 58%, #101914c7);
+}
+.wedding-hero h1 {
+  font-size: clamp(42px, 5.15vw, 84px);
+  line-height: 1.08;
+}
+.wedding-hero .hero-secondary {
+  background: var(--ivory);
+  color: var(--ink);
+  border: 1px solid transparent;
+}
+.wedding-hero .hero-secondary:hover,
+.wedding-hero .hero-secondary:focus-visible {
+  background: var(--forest);
+  color: var(--ivory);
+  border-color: currentColor;
+}
+@media (max-width: 760px) {
+  .wedding-hero h1 { font-size: clamp(34px, 9vw, 58px); }
+}

@@ -30,7 +30,7 @@ const chapters = [
 export default function About() {
   return <main id="main">
     <section className="about-film" data-header-media aria-labelledby="about-title">
-      <BackgroundFilm clip="cut-5" className="about-film-photo" />
+      <BackgroundFilm className="about-film-photo" src="/media/hero-films/behind-the-lens.mp4" mobileSrc="/media/hero-films/behind-the-lens-mobile.mp4" poster="/media/hero-films/behind-the-lens.webp" />
       <div className="about-film-copy">
         <span className="eyebrow">Behind the Lens</span>
         <h1 id="about-title">A way of seeing.<br /><em>A story to share.</em></h1>
