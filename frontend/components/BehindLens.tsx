@@ -86,8 +86,8 @@ export default function BehindLens() {
           </div>
         </div>
         <div className={styles.controls}>
-          <button type="button" aria-label="Previous testimonial" onClick={() => move(-1)}><span aria-hidden="true">←</span></button>
-          <button type="button" aria-label="Next testimonial" onClick={() => move(1)}><span aria-hidden="true">→</span></button>
+          <button type="button" className="carousel-arrow" aria-label="Previous testimonial" onClick={() => move(-1)}><span aria-hidden="true">←</span></button>
+          <button type="button" className="carousel-arrow" aria-label="Next testimonial" onClick={() => move(1)}><span aria-hidden="true">→</span></button>
           <span className={styles.count} aria-live="polite" aria-atomic="true">
             {index + 1} / {testimonials.length}<span className="sr-only"> — {slide.name}</span>
           </span>

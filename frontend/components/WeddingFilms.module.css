@@ -96,10 +96,7 @@
 .navigation, .dots { display: flex; justify-content: center; align-items: center; }
 .navigation { gap: 12px; margin-top: clamp(14px, 2svh, 26px); }
 .navigation button { background: transparent; color: inherit; min-width: 44px; min-height: 44px; border: 1px solid currentColor; border-radius: 50%; }
-@media (hover: hover) and (pointer: fine) {
-  .navigation button:hover { background: #fff2; }
-}
-.navigation button:active { background: #fff3; }
+
 .dots button { border: 0; display: grid; place-items: center; }
 .dots button::after { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 10px; opacity: .55; transition: width 240ms, opacity 240ms; }
 .dots button[aria-current]::after { width: 19px; opacity: 1; }

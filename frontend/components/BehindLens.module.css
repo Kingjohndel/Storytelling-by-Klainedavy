@@ -100,7 +100,6 @@
   font-size: 23px;
 }
 
-.controls button:is(:hover, :focus-visible) { background: var(--ivory); color: #251e18; }
 .controls button:focus-visible { outline-color: var(--ivory); }
 .count { font-size: 11px; letter-spacing: .12em; }
 
@@ -115,8 +114,6 @@
   .backdrop { animation: backdrop-enter 1050ms cubic-bezier(.2,.65,.3,1) both; }
   .portrait { animation: portrait-enter 720ms cubic-bezier(.2,.65,.3,1) both; }
   .copy { animation: copy-enter 620ms 80ms cubic-bezier(.2,.65,.3,1) both; }
-  .controls button { transition: background 200ms, color 200ms, transform 200ms; }
-  .controls button:is(:hover, :focus-visible) { transform: scale(1.1); }
 }
 @keyframes backdrop-enter {
   from { opacity: .25; transform: scale(1.23); }

@@ -136,14 +136,14 @@ export default function WeddingFilms() {
         })}
       </div>
       <div className={styles.navigation}>
-        <button type="button" aria-label="Previous film" onClick={() => select(active - 1)}>←</button>
+        <button type="button" className="carousel-arrow" aria-label="Previous film" onClick={() => select(active - 1)}>←</button>
         <div className={styles.dots}>
           {films.map(([name, slug], index) => (
             <button key={slug} type="button" aria-label={`Select ${name}`}
               aria-current={index === active ? 'true' : undefined} onClick={() => select(index)} />
           ))}
         </div>
-        <button type="button" aria-label="Next film" onClick={() => select(active + 1)}>→</button>
+        <button type="button" className="carousel-arrow" aria-label="Next film" onClick={() => select(active + 1)}>→</button>
       </div>
       <span className="sr-only" aria-live="polite">{films[active][0]}, {active + 1} of {films.length}</span>
     </section>
