@@ -840,3 +840,7 @@ main :is(.wedding-hero .hero-secondary, .carousel-arrow):active::before {
 @media (max-width: 760px) {
   .wedding-hero h1 { font-size: clamp(34px, 9vw, 58px); }
 }
+/* Balance the collection by native image height at each responsive breakpoint. */
+.stories-page .portfolio-grid.story-masonry{display:grid;columns:auto;align-items:start}
+.stories-page .story-masonry-column{display:flex;flex-direction:column;gap:10px}
+.stories-page .portfolio-grid.story-masonry .story-card{display:block;margin:0;width:100%}
