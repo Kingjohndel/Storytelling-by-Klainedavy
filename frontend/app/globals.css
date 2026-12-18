@@ -844,3 +844,14 @@ main :is(.wedding-hero .hero-secondary, .carousel-arrow):active::before {
 .stories-page .portfolio-grid.story-masonry{display:grid;columns:auto;align-items:start}
 .stories-page .story-masonry-column{display:flex;flex-direction:column;gap:10px}
 .stories-page .portfolio-grid.story-masonry .story-card{display:block;margin:0;width:100%}
+
+/* Let mobile Safari size story previews from the photograph's native dimensions. */
+@media (max-width: 600px) {
+  .stories-page .story-masonry .story-card-image img {
+    position: static;
+    width: 100%;
+    height: auto;
+    contain: none;
+    contain-intrinsic-size: none;
+  }
+}
